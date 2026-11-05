@@ -181,6 +181,13 @@
   .btn.ghost:hover{background:var(--hover);border-color:var(--edge-hover);color:var(--hi);}
   .orcopy{color:var(--soft);font-size:.95rem;}
 
+  /* ---------- testimonial: one quote, its author under it ---------- */
+  .quote{margin:0;padding:34px 28px 32px;display:flex;flex-direction:column;gap:18px;}
+  .quote blockquote{margin:0;max-width:64ch;padding-left:20px;border-left:2px solid var(--accent);}
+  .quote blockquote p{font-size:1.16rem;line-height:1.6;color:var(--hi);}
+  .quote figcaption{display:flex;flex-direction:column;padding-left:22px;font-size:.92rem;line-height:1.5;color:var(--soft);}
+  .quote figcaption b{color:var(--hi);font-weight:600;}
+
   /* ---------- footer ---------- */
   footer{background:var(--bar);border-top:1px solid var(--rule);}
   footer .line{display:flex;flex-wrap:wrap;gap:8px 26px;padding:14px 28px 16px;color:var(--dim);font-size:.82rem;}
@@ -196,7 +203,7 @@
     .hero > div + div{border-left:0;border-top:1px solid var(--rule);}
     .split > div + div{border-left:0;border-top:1px solid var(--rule-soft);}
     .hero > div{padding:34px 20px 32px;}
-    .split > div,.step{padding:24px 20px;}
+    .split > div,.step,.quote{padding:24px 20px;}
     .strip,.row,.cell,.figfoot,footer .line{padding-left:20px;padding-right:20px;}
     .steps{grid-template-columns:minmax(0,1fr);}
     .step + .step{border-left:0;border-top:1px solid var(--rule);}
@@ -274,6 +281,23 @@
       </div>
     </div>
   </div>
+</section>
+
+<section>
+  <div class="strip">In use</div>
+  <figure class="quote">
+    <blockquote>
+      <p>&ldquo;Pixel Safe has provided us with a configurable approach to preparing medical images for research.
+        It supports project-specific de-identification of DICOM headers, reports, and embedded text, followed by
+        verification of the processed output. Images that cannot be confidently cleared are quarantined for manual
+        review rather than released with the dataset.&rdquo;</p>
+    </blockquote>
+    <figcaption>
+      <b>&mdash; Walter Witschey, PhD</b>
+      <span>Associate Professor of Radiology</span>
+      <span>University of Pennsylvania</span>
+    </figcaption>
+  </figure>
 </section>
 
 <section>
