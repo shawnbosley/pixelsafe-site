@@ -122,6 +122,9 @@
   .credit a{color:var(--dim);}
   .credit a:hover{color:var(--soft);}
 
+  /* ---------- demo video: the file is played in the page, its own download button hidden ---------- */
+  .demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;}
+
   /* ---------- the same study's header: a few tags, as received / as delivered ---------- */
   .tags{border-top:1px solid var(--rule);}
   .tags .tag{padding:8px 28px;border-bottom:1px solid var(--rule);font-size:.74rem;font-weight:700;letter-spacing:.09em;
@@ -298,6 +301,15 @@
       <span>University of Pennsylvania</span>
     </figcaption>
   </figure>
+</section>
+
+<section>
+  <div class="strip">Demo video</div>
+  <div class="demo">
+    <video controls controlsList="nodownload" preload="metadata" aria-label="Demo video">
+      <source src="video/pixel-safe-demo.mp4" type="video/mp4">
+    </video>
+  </div>
 </section>
 
 <section>
