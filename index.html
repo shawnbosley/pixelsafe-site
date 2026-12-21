@@ -125,6 +125,11 @@
   /* ---------- demo video: the file is played in the page, its own download button hidden ---------- */
   .demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;}
 
+  /* ---------- verification: the Dashboard from the demo video ---------- */
+  .dash{margin:0;border-top:1px solid var(--rule);}
+  .dash img{display:block;width:100%;height:auto;background:#000;}
+  .dashcap{padding:14px 28px;border-top:1px solid var(--rule);color:var(--dim);font-size:.88rem;background:var(--raised);}
+
   /* ---------- the same study's header: a few tags, as received / as delivered ---------- */
   .tags{border-top:1px solid var(--rule);}
   .tags .tag{padding:8px 28px;border-bottom:1px solid var(--rule);font-size:.74rem;font-weight:700;letter-spacing:.09em;
@@ -541,6 +546,11 @@ Dictated by <mark>[PROVIDER],</mark> MD on <mark>07/27/2026</mark> at 10:42 AM.<
       the kind that clears every header check. The number worth noticing is not 322. It is 4.
     </div>
   </div>
+  <figure class="dash">
+    <img src="images/dashboard-demo.jpg" width="1920" height="1018" loading="lazy"
+         alt="The Pixel Safe dashboard from the demo video: studies processed, failed and held back over seven days, by modality, why each was held, and the work on each processing node.">
+    <figcaption class="dashcap">The dashboard from the demo video.</figcaption>
+  </figure>
 </section>
 
 <section>
