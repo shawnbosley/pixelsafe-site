@@ -1,0 +1,269 @@
+/* The clinical instrument look, the app's own (2026-10): one named colour set (graphite), square edges, flat panels
+   split by thin rules, each section headed by a strip in bold bright words, one font. */
+:root{
+  --page:#141518;
+  --ground:#1b1c1f;
+  --bar:#232428;
+  --raised:#1e1f22;
+  --zebra:#1f2023;
+  --hover:#25272b;
+  --rule:#34363b;
+  --rule-soft:#2a2c30;
+  --edge:#44474e;
+  --edge-hover:#5a5e66;
+  --ink:#d9dbde;
+  --hi:#f2f3f5;
+  --soft:#b8bbc1;
+  --dim:#96999f;
+  --accent:#6897f8;
+  --accent-hover:#8eb1fa;
+  --fill:#4371d1;
+  --fill-hover:#3d68bf;
+  --amber:#f2b03c;
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;background:var(--page);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.site{max-width:var(--wrap);margin:0 auto;background:var(--ground);
+      border-left:1px solid var(--rule);border-right:1px solid var(--rule);}
+.lede{max-width:62ch;}
+
+h1,h2,h3{text-wrap:balance;margin:0;color:var(--hi);}
+h1{font-size:clamp(2rem,4.6vw,3.15rem);font-weight:600;letter-spacing:-.02em;line-height:1.1;}
+h2{font-size:clamp(1.35rem,2.5vw,1.8rem);font-weight:600;letter-spacing:-.012em;line-height:1.25;}
+h3{font-size:1.06rem;font-weight:600;}
+p{margin:0;}
+a{color:var(--accent);}
+a:hover{color:var(--accent-hover);}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+.blue{color:var(--accent);}
+.sub{color:var(--ink);font-size:1.08rem;}
+.muted{color:var(--soft);}
+
+/* ---------- a section's head strip: its words bold, in the bright title white ---------- */
+.strip{
+  background:var(--bar);border-bottom:1px solid var(--rule);padding:9px 28px;
+  font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--hi);
+}
+
+/* ---------- header ---------- */
+header{background:var(--bar);border-bottom:1px solid var(--rule);}
+.bar{display:flex;align-items:stretch;min-height:88px;}
+.bar .brand{display:flex;align-items:center;gap:13px;padding:0 28px;border-right:1px solid var(--rule);}
+.bar img{width:54px;height:54px;border-radius:8px;display:block;}
+.bar .name{font-weight:700;letter-spacing:-.018em;font-size:1.32rem;color:var(--hi);}
+.menu{flex:1;display:flex;justify-content:flex-end;}
+.menu a{display:flex;align-items:center;padding:0 14px;font-size:.92rem;color:var(--ink);text-decoration:none;white-space:nowrap;}
+.menu a:hover{color:var(--hi);background:var(--hover);}
+.bar a.mail{
+  display:flex;align-items:center;padding:0 28px;border-left:1px solid var(--rule);
+  font-size:.92rem;color:var(--soft);text-decoration:none;white-space:nowrap;
+}
+.bar a.mail:hover{color:var(--hi);background:var(--hover);}
+
+/* ---------- sections: ruled rows ---------- */
+section{border-bottom:1px solid var(--rule);}
+.split{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);}
+.split > div{padding:34px 28px;}
+.split > div + div{border-left:1px solid var(--rule);}
+.split .stack{display:flex;flex-direction:column;gap:16px;}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);}
+.hero{grid-template-areas:"top shot" "text shot";grid-template-rows:auto 1fr;}
+.hero .top{grid-area:top;padding:46px 32px 0;}
+.hero .text{grid-area:text;padding:28px 32px 44px;}
+.hero .shot{grid-area:shot;border-left:1px solid var(--rule);background:var(--raised);}
+.hero .stack{display:flex;flex-direction:column;gap:22px;}
+
+/* ---------- hero picture: the top left of the ultrasound, before over after, large enough to read the banner ---------- */
+.shot figure{margin:0;}
+.shot .tag{padding:7px 20px;border-bottom:1px solid var(--rule);font-size:.74rem;font-weight:700;letter-spacing:.09em;
+           text-transform:uppercase;color:var(--hi);}
+.shot .crop{aspect-ratio:660/270;overflow:hidden;background:#000;border-bottom:1px solid var(--rule);}
+.shot .crop img{display:block;width:145.46%;max-width:none;height:auto;}
+.shot .paircap{padding:12px 20px 2px;border-top:0;font-size:.95rem;}
+.shot .credit{padding:2px 20px 14px;font-size:.76rem;line-height:1.5;}
+
+/* ---------- round trip, drawn as ruled boxes ---------- */
+.trip{display:flex;flex-direction:column;font-size:.92rem;line-height:1.45;}
+.zone{border:1px solid var(--rule);background:var(--ground);}
+.zone.off{border-style:dashed;}
+.zone .head{padding:7px 14px;border-bottom:1px solid var(--rule);font-size:.72rem;font-weight:700;
+            letter-spacing:.09em;color:var(--dim);}
+.zone .box{margin:12px 14px;padding:10px 12px;border:1px solid var(--edge);background:var(--raised);
+           display:flex;flex-direction:column;gap:2px;}
+.zone .box b{color:var(--hi);font-weight:600;}
+.zone .box span{color:var(--soft);}
+.zone .box.vault{border:1px dashed var(--amber);}
+.zone .box.vault b{color:var(--amber);}
+.zone .box .note{color:var(--dim);font-size:.82rem;}
+.zone p{margin:0 14px 14px;color:var(--dim);}
+.legs{display:flex;justify-content:space-between;gap:12px;padding:10px 6px;font-size:.72rem;font-weight:700;letter-spacing:.09em;}
+.legs .out{color:var(--accent);}
+.legs .back{color:var(--soft);}
+
+/* ---------- the page you are on, and the logo as the way home ---------- */
+.bar a.brand{text-decoration:none;}
+.menu a[aria-current]{color:var(--hi);box-shadow:inset 0 -2px 0 var(--accent);}
+
+/* ---------- the top of a deeper page ---------- */
+.pagehead{padding:38px 28px 36px;display:flex;flex-direction:column;gap:12px;}
+.pagehead h1{font-size:clamp(1.8rem,3.6vw,2.5rem);}
+
+/* ---------- home: the way into the deeper pages ---------- */
+a.step{text-decoration:none;}
+a.step h3{color:var(--accent);}
+a.step:hover h3{color:var(--accent-hover);}
+.steps.doors{border-top:0;}
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);}
+.step{padding:26px 28px;display:flex;flex-direction:column;gap:8px;}
+.step + .step{border-left:1px solid var(--rule);}
+.step .n{font-size:.76rem;font-weight:700;letter-spacing:.09em;color:var(--accent);}
+.step p{color:var(--soft);font-size:.95rem;}
+
+/* ---------- the ultrasound pair: its caption and credit ---------- */
+.paircap{color:var(--ink);}
+.credit{color:var(--dim);}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);}
+.pair figure{margin:0;display:flex;flex-direction:column;}
+.pair figure + figure{border-left:1px solid var(--rule);}
+.pair .tag{padding:8px 28px;border-bottom:1px solid var(--rule);font-size:.74rem;font-weight:700;letter-spacing:.09em;
+           text-transform:uppercase;color:var(--hi);background:var(--raised);}
+.pair img{display:block;width:100%;height:auto;background:#000;}
+.pair .paircap{grid-column:1/-1;padding:16px 28px 4px;border-top:1px solid var(--rule);font-size:.98rem;}
+.pair .credit{grid-column:1/-1;padding:4px 28px 16px;font-size:.8rem;}
+.credit a{color:var(--dim);}
+.credit a:hover{color:var(--soft);}
+
+/* ---------- demo video: the file is played in the page, its own download button hidden ---------- */
+.demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;}
+
+/* ---------- verification: the Dashboard from the demo video ---------- */
+.dash{margin:0;border-top:1px solid var(--rule);}
+.dash img{display:block;width:100%;height:auto;background:#000;}
+
+/* ---------- the same study's header: a few tags, as received / as delivered ---------- */
+.tags{border-top:1px solid var(--rule);}
+.tags .tag{padding:8px 28px;border-bottom:1px solid var(--rule);font-size:.74rem;font-weight:700;letter-spacing:.09em;
+           text-transform:uppercase;color:var(--hi);background:var(--raised);}
+.tags table{width:100%;border-collapse:collapse;font-size:.88rem;}
+.tags th,.tags td{padding:9px 20px 9px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule-soft);
+                  overflow-wrap:anywhere;}
+.tags tr > :first-child{padding-left:28px;}
+.tags thead th{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);}
+.tags tbody th{font-weight:400;color:var(--soft);width:24%;}
+.tags tbody tr:nth-child(even){background:var(--zebra);}
+.tags td:nth-child(2) mark{background:rgba(242,176,60,.16);color:var(--amber);padding:0 2px;}
+.tags td:nth-child(3) mark{background:rgba(104,151,248,.16);color:var(--accent);padding:0 2px;}
+.tags .gone{color:var(--dim);font-style:italic;}
+.tags .same{font-size:.74rem;color:var(--accent);white-space:nowrap;}
+.tagcap{padding:16px 28px 18px;color:var(--ink);font-size:.98rem;}
+
+/* ---------- the same study's report: as written / as delivered, the changed words marked ---------- */
+.reports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);}
+.reports figure{margin:0;display:flex;flex-direction:column;min-width:0;}
+.reports figure + figure{border-left:1px solid var(--rule);}
+.reports .tag{padding:8px 28px;border-bottom:1px solid var(--rule);font-size:.74rem;font-weight:700;letter-spacing:.09em;
+              text-transform:uppercase;color:var(--hi);background:var(--raised);}
+.doc{margin:0;padding:18px 28px 20px;font-family:var(--sans);font-size:.84rem;line-height:1.6;color:var(--ink);
+     white-space:pre-wrap;overflow-wrap:anywhere;}
+.doc mark{background:rgba(242,176,60,.16);color:var(--amber);padding:0 2px;}
+.doc.after mark{background:rgba(104,151,248,.16);color:var(--accent);}
+.repcap{grid-column:1/-1;padding:16px 28px 18px;border-top:1px solid var(--rule);color:var(--ink);font-size:.98rem;}
+
+/* ---------- verification: a readout strip ---------- */
+.fig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);}
+.cell{padding:22px 28px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:7px;}
+.cell:nth-child(4){border-right:0;}
+.cell .v{font-size:2.15rem;font-weight:400;color:var(--hi);font-variant-numeric:tabular-nums;line-height:1;}
+.cell .k{font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);}
+.cell.held .v{color:var(--amber);}
+.figfoot{grid-column:1/-1;padding:14px 28px;border-top:1px solid var(--rule);color:var(--dim);font-size:.88rem;
+         background:var(--raised);}
+
+/* ---------- scope: a dense ruled list ---------- */
+.scope{border-top:1px solid var(--rule);}
+.row{display:flex;gap:18px;align-items:baseline;padding:12px 28px;border-bottom:1px solid var(--rule-soft);}
+.row:nth-child(even){background:var(--zebra);}
+.row:last-child{border-bottom:0;}
+.row .mark{font-size:.74rem;font-weight:700;letter-spacing:.09em;flex:0 0 auto;width:84px;}
+.row.yes .mark{color:var(--accent);}
+.row .txt{font-size:.98rem;color:var(--ink);}
+
+/* ---------- contact ---------- */
+.contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;}
+.btn{
+  display:inline-block;font-family:var(--sans);font-size:.94rem;font-weight:600;text-decoration:none;
+  padding:11px 20px;background:var(--fill);color:#fff;border:1px solid var(--fill);
+}
+.btn:hover{background:var(--fill-hover);border-color:var(--fill-hover);color:#fff;}
+.btn.ghost{background:transparent;color:var(--hi);border-color:var(--edge);font-weight:400;}
+.btn.ghost:hover{background:var(--hover);border-color:var(--edge-hover);color:var(--hi);}
+.orcopy{color:var(--soft);font-size:.95rem;}
+
+/* ---------- testimonial: one quote, its author under it ---------- */
+.quote{margin:0;padding:34px 28px 32px;display:flex;flex-direction:column;gap:18px;}
+.quote blockquote{margin:0;max-width:64ch;padding-left:20px;border-left:2px solid var(--accent);}
+.quote blockquote p{font-size:1.16rem;line-height:1.6;color:var(--hi);}
+.quote figcaption{display:flex;flex-direction:column;padding-left:22px;font-size:.92rem;line-height:1.5;color:var(--soft);}
+.quote figcaption b{color:var(--hi);font-weight:600;}
+
+/* ---------- footer ---------- */
+footer{background:var(--bar);border-top:1px solid var(--rule);}
+footer .line{display:flex;flex-wrap:wrap;gap:8px 26px;padding:14px 28px 16px;color:var(--dim);font-size:.82rem;}
+
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth;}
+  .step,.row{transition:background .18s ease;}
+  .step:hover,.row:hover{background:var(--hover);}
+}
+
+/* ---------- narrow screens: one column, rules between ---------- */
+@media (max-width:860px){
+  .hero,.split{grid-template-columns:minmax(0,1fr);}
+  .hero{grid-template-areas:"top" "shot" "text";grid-template-rows:auto;}
+  .hero .top{padding:28px 20px 26px;}
+  .hero .text{padding:26px 20px 30px;}
+  .hero .shot{border-left:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+  .split > div + div{border-left:0;border-top:1px solid var(--rule-soft);}
+  .split > div,.step,.quote{padding:24px 20px;}
+  .strip,.row,.cell,.figfoot,footer .line{padding-left:20px;padding-right:20px;}
+  .steps{grid-template-columns:minmax(0,1fr);}
+  .pagehead{padding:26px 20px 24px;}
+  .pair{grid-template-columns:minmax(0,1fr);}
+  .pair figure + figure{border-left:0;border-top:1px solid var(--rule);}
+  .pair .tag,.pair .paircap,.pair .credit{padding-left:20px;padding-right:20px;}
+  .step + .step{border-left:0;border-top:1px solid var(--rule);}
+  .bar{flex-wrap:wrap;min-height:0;}
+  .bar .brand{padding-top:14px;padding-bottom:14px;}
+  .bar a.mail{margin-left:auto;}
+  .menu{order:3;flex:1 1 100%;justify-content:flex-start;flex-wrap:wrap;border-top:1px solid var(--rule);padding:0 10px;}
+  .menu a{padding:9px 10px;font-size:.88rem;}
+  .tagcap,.tags .tag{padding-left:20px;}
+  .tags tbody tr > :first-child{padding-left:0;}
+  .tags thead{display:none;}
+  .tags tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 12px;padding:10px 20px;
+                 border-bottom:1px solid var(--rule-soft);}
+  .tags tbody th,.tags tbody td{padding:0;border:0;width:auto;}
+  .tags tbody th,.tags td:nth-child(4){grid-column:1/-1;}
+  .reports{grid-template-columns:minmax(0,1fr);}
+  .reports figure + figure{border-left:0;border-top:1px solid var(--rule);}
+  .reports .tag,.doc,.repcap{padding-left:20px;padding-right:20px;}
+  .fig{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .cell:nth-child(2){border-right:0;}
+  .cell:nth-child(-n+2){border-bottom:1px solid var(--rule);}
+}
+@media (max-width:600px){
+  .bar .brand{padding:14px 20px;border-right:0;}
+  .bar a.mail{flex:1 1 100%;border-left:0;border-top:1px solid var(--rule);padding:10px 20px;}
+  .row{flex-direction:column;gap:2px;}
+}

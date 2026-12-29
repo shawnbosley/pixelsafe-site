@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before and after | Pixel Safe</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="site">
+
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html">
+      <img src="images/logo.jpg" alt="">
+      <span class="name">Pixel Safe</span>
+    </a>
+    <nav class="menu" aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="before-and-after.html" aria-current="page">Before and after</a>
+    </nav>
+    <a class="mail" href="mailto:info@pixelsafeimaging.com">info@pixelsafeimaging.com</a>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <div class="pagehead">
+    <h1>Before and after</h1>
+    <p class="sub lede">One ultrasound study with a made-up patient, as received and as delivered. Then how the output is checked.</p>
+  </div>
+</section>
+
+<section id="burned-in-phi">
+  <div class="strip">Burned-in PHI</div>
+  <div class="split">
+    <div><h2>Some PHI never touches the header.<br>It&rsquo;s burned into the pixels.</h2></div>
+    <div class="stack">
+      <p class="sub lede">
+        Ultrasound captures, secondary captures, screen grabs from a modality console — a name
+        rendered into the image itself passes every header check ever written, because there is
+        nothing in the header to find.
+      </p>
+      <p class="lede muted">
+        Pixel Safe reads the picture. Text found in the pixels is located and blanked, and studies it
+        cannot clear are held rather than released. Blanking by modality and station is available where
+        the layout is known and fixed; where it isn&rsquo;t, the image is read directly.
+      </p>
+    </div>
+  </div>
+  <div class="pair">
+    <figure>
+      <div class="tag">Before</div>
+      <img src="images/ultrasound-before.jpg" width="960" height="720" loading="lazy"
+           alt="An ultrasound image of a kidney with a made-up patient's name, ID, date of birth and exam date in the scanner's banner across the top.">
+    </figure>
+    <figure>
+      <div class="tag">After</div>
+      <img src="images/ultrasound-after.jpg" width="960" height="720" loading="lazy"
+           alt="The same ultrasound image after Pixel Safe: the banner that carried the patient's details is blank, and the scan itself is unchanged.">
+    </figure>
+    <p class="paircap">Pixel Safe blanks the scanner&rsquo;s banner, then reads the image again.</p>
+    <p class="credit">Image: The Cancer Imaging Archive, CPTAC-PDA collection
+      (<a href="https://doi.org/10.7937/K9/TCIA.2018.SC20FO18">doi.org/10.7937/K9/TCIA.2018.SC20FO18</a>),
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The patient details are invented.</p>
+  </div>
+  <div class="tags">
+    <div class="tag">The header, a few of its tags</div>
+    <table>
+      <thead><tr><th>Tag</th><th>As received</th><th>As Pixel Safe delivers it</th><th></th></tr></thead>
+      <tbody>
+      <tr><th>Patient&#x27;s Name</th><td><mark>SAMPLE^JANE^Q</mark></td><td><mark>Sylvester^RESEARCH21</mark></td><td><span class="same" title="the report carries the same value">in the report</span></td></tr>
+      <tr><th>Patient ID</th><td><mark>00482913</mark></td><td><mark>40616962</mark></td><td><span class="same" title="the report carries the same value">in the report</span></td></tr>
+      <tr><th>Patient&#x27;s Birth Date</th><td><mark>19600115</mark></td><td><mark>19600221</mark></td><td><span class="same" title="the report carries the same value">in the report</span></td></tr>
+      <tr><th>Accession Number</th><td><mark>SMP0001</mark></td><td><mark>PIX63800000001</mark></td><td><span class="same" title="the report carries the same value">in the report</span></td></tr>
+      <tr><th>Study Date</th><td><mark>20260826</mark></td><td><mark>20260727</mark></td><td><span class="same" title="the report carries the same value">in the report</span></td></tr>
+      <tr><th>Institution Name</th><td><mark>SAMPLE IMAGING CENTER</mark></td><td><span class="gone">removed</span></td><td></td></tr>
+      <tr><th>Referring Physician&#x27;s Name</th><td><mark>HAYES^ROBERT</mark></td><td><span class="gone">removed</span></td><td></td></tr>
+      <tr><th>Study Instance UID</th><td><mark>1.3.6.1.4.1.14519.5.2.1.1078.3273.132220854463485495034769662271</mark></td><td><mark>2.25.125931988963080803850865526894553349152</mark></td><td></td></tr>
+      <tr><th>Study Description</th><td>US RENAL LEFT</td><td>US RENAL LEFT</td><td></td></tr>
+      <tr><th>Manufacturer&#x27;s Model Name</th><td>LOGIQE9</td><td>LOGIQE9</td><td></td></tr>
+      </tbody>
+    </table>
+    <p class="tagcap">And the study&rsquo;s header, a few of its tags. The stand-in name, MRN, birth date, accession and
+      study date are the same ones the report carries; the facility and the referring doctor are removed, and the
+      study&rsquo;s own ID is replaced. One patient, one set of replacements, everywhere.</p>
+  </div>
+  <div class="reports">
+    <figure>
+      <div class="tag">The report, as written</div>
+      <pre class="doc">DEPARTMENT OF RADIOLOGY
+
+PATIENT: <mark>Sample, Jane Q</mark>    MRN: <mark>00482913</mark>    ACCESSION: <mark>SMP0001</mark>
+DOB: <mark>01/15/1960</mark>    EXAM DATE: <mark>08/26/2026</mark>
+REFERRING PHYSICIAN: <mark>Robert Hayes,</mark> MD
+
+EXAM: US RENAL, LEFT
+
+CLINICAL HISTORY: 66-year-old woman with left flank pain. Referred by <mark>Dr. Hayes.</mark>
+
+COMPARISON: Renal ultrasound of <mark>03/14/2025.</mark>
+
+TECHNIQUE: Grayscale sonographic images of the left kidney.
+
+FINDINGS: The left kidney measures 11.2 cm in length, with normal cortical thickness
+and echogenicity. No hydronephrosis. No calculus or solid mass. A simple cyst in the
+lower pole measures 1.4 cm, unchanged since <mark>03/14/2025.</mark>
+
+IMPRESSION:
+1. No hydronephrosis.
+2. Stable simple cyst, left lower pole.
+
+Dictated by <mark>Maria Lopez,</mark> MD on <mark>08/26/2026</mark> at 10:42 AM.
+<mark>Electronically signed by Maria Lopez, MD.</mark></pre>
+    </figure>
+    <figure>
+      <div class="tag">As Pixel Safe delivers it</div>
+      <pre class="doc after">DEPARTMENT OF RADIOLOGY
+
+PATIENT: <mark>Sylvester, RESEARCH21</mark>    MRN: <mark>40616962</mark>    ACCESSION: <mark>PIX63800000001</mark>
+DOB: <mark>02/21/1960</mark>    EXAM DATE: <mark>07/27/2026</mark>
+REFERRING PHYSICIAN: <mark>[PROVIDER],</mark> MD
+
+EXAM: US RENAL, LEFT
+
+CLINICAL HISTORY: 66-year-old woman with left flank pain. Referred by <mark>[PROVIDER].</mark>
+
+COMPARISON: Renal ultrasound of <mark>02/12/2025.</mark>
+
+TECHNIQUE: Grayscale sonographic images of the left kidney.
+
+FINDINGS: The left kidney measures 11.2 cm in length, with normal cortical thickness
+and echogenicity. No hydronephrosis. No calculus or solid mass. A simple cyst in the
+lower pole measures 1.4 cm, unchanged since <mark>02/12/2025.</mark>
+
+IMPRESSION:
+1. No hydronephrosis.
+2. Stable simple cyst, left lower pole.
+
+Dictated by <mark>[PROVIDER],</mark> MD on <mark>07/27/2026</mark> at 10:42 AM.</pre>
+    </figure>
+    <p class="repcap">The same study&rsquo;s report, written for the made-up patient. Pixel Safe replaces the patient&rsquo;s
+      name and numbers, shifts the dates and takes out other people&rsquo;s names. The date of birth becomes the same
+      made-up date the images carry, so the report and its images agree. The findings stay as they were.</p>
+  </div>
+</section>
+
+<section id="verification">
+  <div class="strip">Verification</div>
+  <div class="split">
+    <div><h2>It doesn&rsquo;t trust its own scrubbing.</h2></div>
+    <div>
+      <p class="sub lede">
+        Scrubbing is table stakes. Going back and re-reading the output is the part that catches what
+        the scrub missed — so that&rsquo;s what it does, on every study, before anything is released.
+      </p>
+    </div>
+  </div>
+  <div class="fig">
+    <div class="cell"><span class="v">139,883</span><span class="k">processed</span></div>
+    <div class="cell"><span class="v">1,128.5</span><span class="k">studies an hour, last 4 h</span></div>
+    <div class="cell"><span class="v">69</span><span class="k">failed</span></div>
+    <div class="cell held"><span class="v">146</span><span class="k">held back</span></div>
+    <div class="figfoot">
+      Demo numbers, from the dashboard in the demo video: seven days on two processing nodes. Held back, by reason:
+      the burned-in text check did not pass (66), patient details were still found in the images (65), burned-in text
+      could not be removed (15). The 69 failed did not finish.
+    </div>
+  </div>
+  <figure class="dash">
+    <img src="images/dashboard-demo.jpg" width="1920" height="1018" loading="lazy"
+         alt="The Pixel Safe dashboard from the demo video: studies processed, failed and held back over seven days, by modality, why each was held, and the work on each processing node.">
+  </figure>
+</section>
+
+<section style="border-bottom:0;">
+  <div class="strip">Talk to us</div>
+  <div class="split">
+    <div><h2>Bring one study. See what comes back.</h2></div>
+    <div class="stack">
+      <p class="sub lede">
+        The fastest way to judge this is on your own data, not a slide deck. Send a note and we&rsquo;ll
+        work out whether it fits what you&rsquo;re trying to do.
+      </p>
+      <div class="contact">
+        <a class="btn" href="mailto:info@pixelsafeimaging.com?subject=Pixel%20Safe%20enquiry">Email Pixel Safe</a>
+        <a class="btn ghost" href="mailto:info@pixelsafeimaging.com?subject=Technical%20questions">Ask a technical question</a>
+      </div>
+      <p class="orcopy">Or write to <a href="mailto:info@pixelsafeimaging.com">info@pixelsafeimaging.com</a> directly.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="line">
+    <span>&copy; 2026 Pixel Safe LLC. All rights reserved.</span>
+    <span>pixelsafeimaging.com</span>
+    <span>info@pixelsafeimaging.com</span>
+  </div>
+</footer>
+
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9dbc82737cc8495ea0602a350dd94ef2"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

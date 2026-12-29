@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works | Pixel Safe</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="site">
+
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html">
+      <img src="images/logo.jpg" alt="">
+      <span class="name">Pixel Safe</span>
+    </a>
+    <nav class="menu" aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="how-it-works.html" aria-current="page">How it works</a>
+      <a href="before-and-after.html">Before and after</a>
+    </nav>
+    <a class="mail" href="mailto:info@pixelsafeimaging.com">info@pixelsafeimaging.com</a>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <div class="pagehead">
+    <h1>How it works</h1>
+    <p class="sub lede">The round trip, HL7 results, and what it handles.</p>
+  </div>
+</section>
+
+<section id="round-trip">
+  <div class="strip">The round trip</div>
+  <div class="split">
+    <div class="stack">
+      <h2>Most tools only go one way.</h2>
+      <p class="sub lede">
+        De-identifying is the easy half. The hard half is getting the results back and knowing which
+        patient they belong to — without ever having shipped that answer out of the building.
+      </p>
+    </div>
+    <div>
+      <div class="trip" role="img"
+           aria-label="Diagram: studies leave your network de-identified, are processed off-site, and return re-identified. The key stays inside your network.">
+        <div class="zone">
+          <div class="head">YOUR NETWORK</div>
+          <div class="box"><b>PACS / archive</b><span>identified studies</span></div>
+          <div class="box vault"><b>Identity vault</b><span>the mapping — never transmitted</span><span class="note">stored once, reused every study</span></div>
+        </div>
+        <div class="legs"><span class="out">&darr; DE-IDENTIFIED</span><span class="back">RESULTS BACK &uarr;</span></div>
+        <div class="zone off">
+          <div class="head">OFF-SITE</div>
+          <div class="box"><b>Researcher / vendor</b><span>no patient identity, ever</span></div>
+          <p>Reads, annotates, or trains on the images. Sends findings back under the pseudonym it was given.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="n">01 &nbsp;OUT</div>
+      <h3>De-identify</h3>
+      <p>Headers rewritten, identifiers replaced with per-project pseudonyms. The same patient
+         maps to the same pseudonym on every future study, so a cohort stays a cohort.</p>
+    </div>
+    <div class="step">
+      <div class="n">02 &nbsp;AWAY</div>
+      <h3>Work happens off-site</h3>
+      <p>The receiving side gets images and nothing else. There is no identity in the payload
+         to leak, subpoena, or lose.</p>
+    </div>
+    <div class="step">
+      <div class="n">03 &nbsp;BACK</div>
+      <h3>Re-identify on return</h3>
+      <p>Results come home under the pseudonym. Pixel Safe restores the real identity from a
+         mapping that never left your network, and records every delivery.</p>
+    </div>
+  </div>
+</section>
+
+<section id="hl7">
+  <div class="strip">HL7</div>
+  <div class="split">
+    <div><h2>Results often come home as HL7.<br>The report inside is put right too.</h2></div>
+    <div class="stack">
+      <p class="sub lede">
+        An outside reader or AI vendor usually sends findings back as an HL7 result message, with the
+        report carried inside it as a Base64 file. Putting the real patient back in the message&rsquo;s fields
+        isn&rsquo;t enough on its own &mdash; the report still prints the stand-in name, MRN and dates it was given.
+      </p>
+      <p class="lede muted">
+        Pixel Safe takes HL7 result messages over MLLP and works on the whole message: the fields, the
+        file inside, and where the report ends up.
+      </p>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="n">01 &nbsp;THE FIELDS</div>
+      <h3>Every identifier put back</h3>
+      <p>Name, MRN, accession, order numbers and dates go back to the real patient&rsquo;s, from the
+         mapping that never left your network. A value it can&rsquo;t put back exactly holds the message.
+         It never guesses.</p>
+    </div>
+    <div class="step">
+      <div class="n">02 &nbsp;THE FILE</div>
+      <h3>Base64, read by its bytes</h3>
+      <p>The file inside the message is found, put back together when the sender splits it across
+         segments, and recognised by what its bytes are, not the label it came with. A report PDF has the
+         real identity written back inside it, then read again to be sure no stand-in is left.</p>
+    </div>
+    <div class="step">
+      <div class="n">03 &nbsp;THE STUDY</div>
+      <h3>Filed where it belongs</h3>
+      <p>The corrected message goes on to your system. The report can also be filed into the
+         patient&rsquo;s own study on your PACS, next to the images it is about. Every message in and out is
+         kept, so you can see what was sent and send it again.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="strip">Starting simpler</div>
+  <div class="split">
+    <div><h2>Most projects don&rsquo;t need the round trip.</h2></div>
+    <div class="stack">
+      <p class="sub lede">
+        Plenty of work is one direction only: here is a set of studies, give them back clean. Point
+        Pixel Safe at a folder and that&rsquo;s what happens — no return leg to design, nothing to stand up
+        on the far end.
+      </p>
+      <p class="lede muted">
+        It is the same engine either way. The same header rules, the same reading of the pixels, the
+        same re-check of the output before a single study is released. The round trip adds a way home
+        for the results; it doesn&rsquo;t change what happens to the images. Start with the folder, and the
+        return leg is there when a project needs it.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="strip">Scope</div>
+  <div class="split">
+    <div><h2>What it handles.</h2></div>
+    <div>
+      <p class="sub lede">
+        Stated plainly, so you can tell in a minute whether it fits what you&rsquo;re trying to do.
+      </p>
+    </div>
+  </div>
+  <div class="scope">
+    <div class="row yes"><span class="mark">HANDLES</span><span class="txt">DICOM studies — headers, private tags, and burned-in pixel text</span></div>
+    <div class="row yes"><span class="mark">HANDLES</span><span class="txt">Reversible pseudonyms with the mapping held inside your network</span></div>
+    <div class="row yes"><span class="mark">HANDLES</span><span class="txt">DICOM objects and report PDFs carried inside HL7 messages as Base64, reassembled and identified by their actual bytes</span></div>
+    <div class="row yes"><span class="mark">HANDLES</span><span class="txt">DICOM structured reports — narrative text inside the report is scrubbed, then re-read before release</span></div>
+    <div class="row yes"><span class="mark">HANDLES</span><span class="txt">Volume work — hundreds of thousands of studies, across multiple processing nodes</span></div>
+  </div>
+</section>
+
+<section style="border-bottom:0;">
+  <div class="strip">Talk to us</div>
+  <div class="split">
+    <div><h2>Bring one study. See what comes back.</h2></div>
+    <div class="stack">
+      <p class="sub lede">
+        The fastest way to judge this is on your own data, not a slide deck. Send a note and we&rsquo;ll
+        work out whether it fits what you&rsquo;re trying to do.
+      </p>
+      <div class="contact">
+        <a class="btn" href="mailto:info@pixelsafeimaging.com?subject=Pixel%20Safe%20enquiry">Email Pixel Safe</a>
+        <a class="btn ghost" href="mailto:info@pixelsafeimaging.com?subject=Technical%20questions">Ask a technical question</a>
+      </div>
+      <p class="orcopy">Or write to <a href="mailto:info@pixelsafeimaging.com">info@pixelsafeimaging.com</a> directly.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="line">
+    <span>&copy; 2026 Pixel Safe LLC. All rights reserved.</span>
+    <span>pixelsafeimaging.com</span>
+    <span>info@pixelsafeimaging.com</span>
+  </div>
+</footer>
+
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9dbc82737cc8495ea0602a350dd94ef2"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

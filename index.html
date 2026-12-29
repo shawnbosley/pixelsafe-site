@@ -4,252 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pixel Safe</title>
-<style>
-  /* The clinical instrument look, the app's own (2026-10): one named colour set (graphite), square edges, flat panels
-     split by thin rules, each section headed by a strip in bold bright words, one font. */
-  :root{
-    --page:#141518;
-    --ground:#1b1c1f;
-    --bar:#232428;
-    --raised:#1e1f22;
-    --zebra:#1f2023;
-    --hover:#25272b;
-    --rule:#34363b;
-    --rule-soft:#2a2c30;
-    --edge:#44474e;
-    --edge-hover:#5a5e66;
-    --ink:#d9dbde;
-    --hi:#f2f3f5;
-    --soft:#b8bbc1;
-    --dim:#96999f;
-    --accent:#6897f8;
-    --accent-hover:#8eb1fa;
-    --fill:#4371d1;
-    --fill-hover:#3d68bf;
-    --amber:#f2b03c;
-    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
-    --wrap:1120px;
-  }
-  *{box-sizing:border-box;}
-  body{
-    margin:0;background:var(--page);color:var(--ink);
-    font-family:var(--sans);font-size:17px;line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-  }
-  .site{max-width:var(--wrap);margin:0 auto;background:var(--ground);
-        border-left:1px solid var(--rule);border-right:1px solid var(--rule);}
-  .lede{max-width:62ch;}
-
-  h1,h2,h3{text-wrap:balance;margin:0;color:var(--hi);}
-  h1{font-size:clamp(2rem,4.6vw,3.15rem);font-weight:600;letter-spacing:-.02em;line-height:1.1;}
-  h2{font-size:clamp(1.35rem,2.5vw,1.8rem);font-weight:600;letter-spacing:-.012em;line-height:1.25;}
-  h3{font-size:1.06rem;font-weight:600;}
-  p{margin:0;}
-  a{color:var(--accent);}
-  a:hover{color:var(--accent-hover);}
-  a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-
-  .blue{color:var(--accent);}
-  .sub{color:var(--ink);font-size:1.08rem;}
-  .muted{color:var(--soft);}
-
-  /* ---------- a section's head strip: its words bold, in the bright title white ---------- */
-  .strip{
-    background:var(--bar);border-bottom:1px solid var(--rule);padding:9px 28px;
-    font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--hi);
-  }
-
-  /* ---------- header ---------- */
-  header{background:var(--bar);border-bottom:1px solid var(--rule);}
-  .bar{display:flex;align-items:stretch;min-height:88px;}
-  .bar .brand{display:flex;align-items:center;gap:13px;padding:0 28px;border-right:1px solid var(--rule);}
-  .bar img{width:54px;height:54px;border-radius:8px;display:block;}
-  .bar .name{font-weight:700;letter-spacing:-.018em;font-size:1.32rem;color:var(--hi);}
-  .bar .spacer{flex:1;}
-  .bar a.mail{
-    display:flex;align-items:center;padding:0 28px;border-left:1px solid var(--rule);
-    font-size:.92rem;color:var(--soft);text-decoration:none;white-space:nowrap;
-  }
-  .bar a.mail:hover{color:var(--hi);background:var(--hover);}
-
-  /* ---------- sections: ruled rows ---------- */
-  section{border-bottom:1px solid var(--rule);}
-  .split{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);}
-  .split > div{padding:34px 28px;}
-  .split > div + div{border-left:1px solid var(--rule);}
-  .split .stack{display:flex;flex-direction:column;gap:16px;}
-
-  /* ---------- hero ---------- */
-  .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);}
-  .hero > div{padding:46px 32px 44px;}
-  .hero > div + div{border-left:1px solid var(--rule);background:var(--raised);}
-  .hero .stack{display:flex;flex-direction:column;gap:22px;}
-
-  /* ---------- round trip, drawn as ruled boxes ---------- */
-  .trip{display:flex;flex-direction:column;font-size:.92rem;line-height:1.45;}
-  .zone{border:1px solid var(--rule);background:var(--ground);}
-  .zone.off{border-style:dashed;}
-  .zone .head{padding:7px 14px;border-bottom:1px solid var(--rule);font-size:.72rem;font-weight:700;
-              letter-spacing:.09em;color:var(--dim);}
-  .zone .box{margin:12px 14px;padding:10px 12px;border:1px solid var(--edge);background:var(--raised);
-             display:flex;flex-direction:column;gap:2px;}
-  .zone .box b{color:var(--hi);font-weight:600;}
-  .zone .box span{color:var(--soft);}
-  .zone .box.vault{border:1px dashed var(--amber);}
-  .zone .box.vault b{color:var(--amber);}
-  .zone .box .note{color:var(--dim);font-size:.82rem;}
-  .zone p{margin:0 14px 14px;color:var(--dim);}
-  .legs{display:flex;justify-content:space-between;gap:12px;padding:10px 6px;font-size:.72rem;font-weight:700;letter-spacing:.09em;}
-  .legs .out{color:var(--accent);}
-  .legs .back{color:var(--soft);}
-
-  /* ---------- steps ---------- */
-  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);}
-  .step{padding:26px 28px;display:flex;flex-direction:column;gap:8px;}
-  .step + .step{border-left:1px solid var(--rule);}
-  .step .n{font-size:.76rem;font-weight:700;letter-spacing:.09em;color:var(--accent);}
-  .step p{color:var(--soft);font-size:.95rem;}
-
-  /* ---------- burned-in PHI: the before / after pair ---------- */
-  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);}
-  .pair figure{margin:0;display:flex;flex-direction:column;}
-  .pair figure + figure{border-left:1px solid var(--rule);}
-  .pair .tag{padding:8px 28px;border-bottom:1px solid var(--rule);font-size:.74rem;font-weight:700;letter-spacing:.09em;
-             text-transform:uppercase;color:var(--hi);background:var(--raised);}
-  .pair img{display:block;width:100%;height:auto;background:#000;}
-  .paircap{grid-column:1/-1;padding:16px 28px 4px;border-top:1px solid var(--rule);color:var(--ink);font-size:.98rem;}
-  .credit{grid-column:1/-1;padding:4px 28px 16px;color:var(--dim);font-size:.8rem;}
-  .credit a{color:var(--dim);}
-  .credit a:hover{color:var(--soft);}
-
-  /* ---------- demo video: the file is played in the page, its own download button hidden ---------- */
-  .demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;}
-
-  /* ---------- verification: the Dashboard from the demo video ---------- */
-  .dash{margin:0;border-top:1px solid var(--rule);}
-  .dash img{display:block;width:100%;height:auto;background:#000;}
-
-  /* ---------- the same study's header: a few tags, as received / as delivered ---------- */
-  .tags{border-top:1px solid var(--rule);}
-  .tags .tag{padding:8px 28px;border-bottom:1px solid var(--rule);font-size:.74rem;font-weight:700;letter-spacing:.09em;
-             text-transform:uppercase;color:var(--hi);background:var(--raised);}
-  .tags table{width:100%;border-collapse:collapse;font-size:.88rem;}
-  .tags th,.tags td{padding:9px 20px 9px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule-soft);
-                    overflow-wrap:anywhere;}
-  .tags tr > :first-child{padding-left:28px;}
-  .tags thead th{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);}
-  .tags tbody th{font-weight:400;color:var(--soft);width:24%;}
-  .tags tbody tr:nth-child(even){background:var(--zebra);}
-  .tags td:nth-child(2) mark{background:rgba(242,176,60,.16);color:var(--amber);padding:0 2px;}
-  .tags td:nth-child(3) mark{background:rgba(104,151,248,.16);color:var(--accent);padding:0 2px;}
-  .tags .gone{color:var(--dim);font-style:italic;}
-  .tags .same{font-size:.74rem;color:var(--accent);white-space:nowrap;}
-  .tagcap{padding:16px 28px 18px;color:var(--ink);font-size:.98rem;}
-
-  /* ---------- the same study's report: as written / as delivered, the changed words marked ---------- */
-  .reports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);}
-  .reports figure{margin:0;display:flex;flex-direction:column;min-width:0;}
-  .reports figure + figure{border-left:1px solid var(--rule);}
-  .reports .tag{padding:8px 28px;border-bottom:1px solid var(--rule);font-size:.74rem;font-weight:700;letter-spacing:.09em;
-                text-transform:uppercase;color:var(--hi);background:var(--raised);}
-  .doc{margin:0;padding:18px 28px 20px;font-family:var(--sans);font-size:.84rem;line-height:1.6;color:var(--ink);
-       white-space:pre-wrap;overflow-wrap:anywhere;}
-  .doc mark{background:rgba(242,176,60,.16);color:var(--amber);padding:0 2px;}
-  .doc.after mark{background:rgba(104,151,248,.16);color:var(--accent);}
-  .repcap{grid-column:1/-1;padding:16px 28px 18px;border-top:1px solid var(--rule);color:var(--ink);font-size:.98rem;}
-
-  /* ---------- verification: a readout strip ---------- */
-  .fig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);}
-  .cell{padding:22px 28px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:7px;}
-  .cell:nth-child(4){border-right:0;}
-  .cell .v{font-size:2.15rem;font-weight:400;color:var(--hi);font-variant-numeric:tabular-nums;line-height:1;}
-  .cell .k{font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);}
-  .cell.held .v{color:var(--amber);}
-  .figfoot{grid-column:1/-1;padding:14px 28px;border-top:1px solid var(--rule);color:var(--dim);font-size:.88rem;
-           background:var(--raised);}
-
-  /* ---------- scope: a dense ruled list ---------- */
-  .scope{border-top:1px solid var(--rule);}
-  .row{display:flex;gap:18px;align-items:baseline;padding:12px 28px;border-bottom:1px solid var(--rule-soft);}
-  .row:nth-child(even){background:var(--zebra);}
-  .row:last-child{border-bottom:0;}
-  .row .mark{font-size:.74rem;font-weight:700;letter-spacing:.09em;flex:0 0 auto;width:84px;}
-  .row.yes .mark{color:var(--accent);}
-  .row .txt{font-size:.98rem;color:var(--ink);}
-
-  /* ---------- contact ---------- */
-  .contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;}
-  .btn{
-    display:inline-block;font-family:var(--sans);font-size:.94rem;font-weight:600;text-decoration:none;
-    padding:11px 20px;background:var(--fill);color:#fff;border:1px solid var(--fill);
-  }
-  .btn:hover{background:var(--fill-hover);border-color:var(--fill-hover);color:#fff;}
-  .btn.ghost{background:transparent;color:var(--hi);border-color:var(--edge);font-weight:400;}
-  .btn.ghost:hover{background:var(--hover);border-color:var(--edge-hover);color:var(--hi);}
-  .orcopy{color:var(--soft);font-size:.95rem;}
-
-  /* ---------- testimonial: one quote, its author under it ---------- */
-  .quote{margin:0;padding:34px 28px 32px;display:flex;flex-direction:column;gap:18px;}
-  .quote blockquote{margin:0;max-width:64ch;padding-left:20px;border-left:2px solid var(--accent);}
-  .quote blockquote p{font-size:1.16rem;line-height:1.6;color:var(--hi);}
-  .quote figcaption{display:flex;flex-direction:column;padding-left:22px;font-size:.92rem;line-height:1.5;color:var(--soft);}
-  .quote figcaption b{color:var(--hi);font-weight:600;}
-
-  /* ---------- footer ---------- */
-  footer{background:var(--bar);border-top:1px solid var(--rule);}
-  footer .line{display:flex;flex-wrap:wrap;gap:8px 26px;padding:14px 28px 16px;color:var(--dim);font-size:.82rem;}
-
-  @media (prefers-reduced-motion:no-preference){
-    .step,.row{transition:background .18s ease;}
-    .step:hover,.row:hover{background:var(--hover);}
-  }
-
-  /* ---------- narrow screens: one column, rules between ---------- */
-  @media (max-width:860px){
-    .hero,.split{grid-template-columns:minmax(0,1fr);}
-    .hero > div + div{border-left:0;border-top:1px solid var(--rule);}
-    .split > div + div{border-left:0;border-top:1px solid var(--rule-soft);}
-    .hero > div{padding:34px 20px 32px;}
-    .split > div,.step,.quote{padding:24px 20px;}
-    .strip,.row,.cell,.figfoot,footer .line{padding-left:20px;padding-right:20px;}
-    .steps{grid-template-columns:minmax(0,1fr);}
-    .step + .step{border-left:0;border-top:1px solid var(--rule);}
-    .pair{grid-template-columns:minmax(0,1fr);}
-    .pair figure + figure{border-left:0;border-top:1px solid var(--rule);}
-    .pair .tag,.paircap,.credit{padding-left:20px;padding-right:20px;}
-    .tagcap,.tags .tag{padding-left:20px;}
-    .tags tbody tr > :first-child{padding-left:0;}
-    .tags thead{display:none;}
-    .tags tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 12px;padding:10px 20px;
-                   border-bottom:1px solid var(--rule-soft);}
-    .tags tbody th,.tags tbody td{padding:0;border:0;width:auto;}
-    .tags tbody th,.tags td:nth-child(4){grid-column:1/-1;}
-    .reports{grid-template-columns:minmax(0,1fr);}
-    .reports figure + figure{border-left:0;border-top:1px solid var(--rule);}
-    .reports .tag,.doc,.repcap{padding-left:20px;padding-right:20px;}
-    .fig{grid-template-columns:repeat(2,minmax(0,1fr));}
-    .cell:nth-child(2){border-right:0;}
-    .cell:nth-child(-n+2){border-bottom:1px solid var(--rule);}
-  }
-  @media (max-width:600px){
-    .bar{flex-wrap:wrap;min-height:0;}
-    .bar .brand{padding:14px 20px;border-right:0;}
-    .bar .spacer{display:none;}
-    .bar a.mail{flex:1 1 100%;border-left:0;border-top:1px solid var(--rule);padding:10px 20px;}
-    .row{flex-direction:column;gap:2px;}
-  }
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <div class="site">
 
 <header>
   <div class="bar">
-    <span class="brand">
-      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAEsASwDASIAAhEBAxEB/8QAHQABAAICAwEBAAAAAAAAAAAAAAcIAQYEBQkDAv/EAFoQAAEDAwIDAwMNCwcJBgcAAAEAAgMEBREGBwgSIRMxQVFhdRQVGCIyN3GBkZSys9IXNkJSU1VWkpWhsRYjJDhicsIzV3SCk6LB0eI0Q1Rlc9MlNURFg6Pw/8QAGQEBAAMBAQAAAAAAAAAAAAAAAAIDBAEF/8QAKhEBAAICAQMDBAIDAQEAAAAAAAECAxEhBBIxEzJBIjNhgVFiFHGRUrH/2gAMAwEAAhEDEQA/AK8IiLayCIiAiIgIiICIiAiIgIiICIi6CIi4CIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIugiIuAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiJhAREQEREBERAREQEREBERAREQEREBERAREQEREBERARFlBhFlEGEWUQYRZRBhFlEGEKIgIiICIiAiIgIiygwiIgIiICIiAiLKDCIiAiIgIiICIsoMKR9g9r6jczU8tPLPJSWega2SuqGD23U+1jZnpzOwep7gCfIDHKuDwOwxt21vM7WgSSXhzXO8SGwx4+kflVWe80puFmKsWtqW/WnZXa63UjKeLRNsqQ0AGSrYZ3u85c4nr8GFy/uS7ZfoDp/5k1QZuFp2+bo8UV00hJqCroLZbKWOQGNxxDF2UTnBjcgcznyd5/wCGEqNo9paaokp6jeurimieWSMdXwgtcDggjHeCsnbPzZfuPiE5/cl2y/QHT3zJqfcl2y/QHT/zJqgtu1WzePbb21h+C5wD/Cv19yrZj/PXXftSn+ynb/af+S7v8Jy+5Ltl+gOn/mTU+5Ltl+gOn/mTVBv3KtmP89dd+1Kf7Kwdq9mP89lb+1Kf7K52/wBp/wCSb/Cc/uS7ZfoDp/5k1PuS7ZfoDp/5k1QX9yzZf/PZW/tSn+yn3LNmB372Vv7Up/sp2/2n/km/wnT7ku2X6A6f+ZNXzqdntsKiB0T9B2RjSMF0VP2bh/rNwR8qgx22Oyjert76wDz3OD7K6fV2jq/aPc7RFz01q2vuFvu9XEIpJZPbFpkYHNdj2r2Oa8EdP+BXYpM8RaXJtr4cHiS2Xh0CyLUenJJpbBUSiKWGV3M+kkPuRzfhMPcCeoPQ5yFCKv3xORRv2M1WHsDuSmY5ufAiZmCqCLT095vTlTlrFbcO92+sLNU64s2nJal9Ky41bKd0zGhxYHHGQD3qyPsTbN+m9y+YR/aUEbDe/NpH0pD9JXt19eKjT2h75fqSKKaot1BNUxxy55HOYwuAdgg46eBVefJetoispYqVmJmUEO4TbRynk1vcc+GaCPH0lo+4vDTqrTtrmulhuMGoaeBpfLAyExVAaO8tbkh/wA58gK5kfFZrQSNMmmtOuZn2zW9u0keY85x8hVltqtZ0uvdD0Op6SmfSdvzMlgc7mMUjHYc3PiM9QfIQo2vmx82SiuO/EPPWwUIul9t9sMhiFXVRwF/Lks53BucebKshe+Fejt1or69utamQ0tPJMGGgaObkaXY9344Wlbz6dpdOcT1NDQxNipq64UdeyNowGmSQc+PNztcfjVxNZ/epfPR9T9W5Sy5rR2zX5cx445iVA9ntJWzXWtKfTdxvb7O+rjd6llEIkEko6iMgkYyM484x4qX9Z8LtRaNLXG62jU8tzrKSB0zKR1GGdsG9XNBDj1xnHTqeirrbqqpoaumrqOZ8FTTyNlhlYcOY9pBBHwEL0L2d1tTa+0FQahiLG1Jb2VbE3/uqhuOcY8h6OHmcFLPa9JiY8I4q1txLzvGTjlBJPcAOpVk9M8K9TX6foK67aqfbq6ohbLNSNog/sS4Z5C7mGSBjPTvytltGw8dLxET3x9Kw6VgxdKZmPamoc44hx5GvBf8AByhSFxC7gN2/2+qKymlaLxX5prc3PUPI9tJ8DB1+HlHio5M82mK0SpiiImbKWbj6ctmmNdVemrXeXXeOjkbBNVGERjtfw2gAnIaemc94KnpnCdC+NjxrmUczQcetw8R/fVZaZzn10T3uc97pmuc5xyXEu6knyr00hOKWM+SMH9y7nvakRqXMVa23uFZvYmRfp1J+zh9tfC4cKkVJb6mr/lvI/sIXy8vrcBzcrSce78y6iq4p9aRVU0TdOadLY5HMBLZu4Ej8ouNW8Ums6uinpX6d081k0To3FomyA4EHHt/OuRGf+Xd4kb7KaIZuNrSHTr7i62tlpZKjtmxdoRyAHGMjvyt83q2Hh260UdRs1NJciKqOn7F1IIx7fPXPMe7C4nBo3l3ppmg9Bbakf7oU5cZvvLu9J03+JSvktGWKxPCNaRNJlSpYWVhaVIiIgIiIMosIgK4vA/71119MyfUxKnauJwQe9fdfTMn1MSz9T7FuD3v1oX+unrb0TF9CkVZbjZKrUm7tdYaF8TKq4XqanidKSGBzpXAEkA9FZnQn9dPW/omL6FIqt6qray27j3e4W+qlpaunu08kM8TuV8bhK7DgfArmLzx/EO5PH7lyt0dBXfbvUMNjvU9HNUy0raprqZ5c3lc5zQMkDrlhWprs9RX++ajrm19/u1bdKpkYibNVSmR4YCSGgnwySfjK61aK71yqnW+ElbBbWu3LvdYyqrpKC1W9jXVM0bQ6RznZ5WNz0HuSSTnGPOu+4gdkqfbyzUuobLdp6+2S1AppmVDWiSF7gS0gt6OacHwBHTvz053Bpq59q13UaTfSvngvjQ5r2AHsZImudzOH4pbnJ8CG+dbfxt6yMFFbtBQ0rm9uWXKeod7ktBe1jG+U5Dif9XyrPN7+r2/C2K19ParK7vQ2m63V+rLfpu3SwRVVdIY4nzEhgIaXdcAnuBXSLlWq4V9quENwtlZPRVkB5op4Hlj2HGMgju6ErTO/hTDutz9GXPQOpptOXaelnqo4GSl9O4lmHjI7wDlT9v8A+52UH9um/jTKtN/u91vlZJcLzcqq41bmBpnqZC95AGAMnwCsrxBvYyLZXne1oD6ZxyQMD+j9fgVF97rv8/8AxbXWp0lziY943V3+it+tYqBq/nEz7xurv9Eb9axUDUek9su5/c3XYf35tI+lYfpK9e4loq7/AKCv1joDEKuvt81NCZXFrA97CBzEA4GT5CqKbD+/NpH0rD9JX11deYtOaWul/ngfURW6kkqXxMIDnhjSSAT0B6Krqt98aTwe2VRYuF7cl0jWyVWnGNJ6uFbIcfF2fVWi2i0XHoHQVBpllV6slhL5J5w3lEkr3cziB4DwHmCh48WFgx00ddc/6VH/AMlpO4nE1qO/Wya26atTNPxTNLJKkz9tUYPeGHADPhwT5MLtq5snElbY6cw4G92oKXUHE/SPopWywW+uoqAPacgujkBfj4HucPiVv9Z/epfPR9T9W5eduhSTrmwkkkm505JPj/OtXolrP71L56Pqfq3LnUV7e2HcU73LzSZ7gfApq4RNa1Wntx49OvbLNbr8RC+NgLuzmaCWSY8mMg+Y58FCrPcN+BWs4MNvfUtDPuFc4P56pa6ntbXD3MecSSj+8RyjzB3lWnPMRSdqcUTNo0sqBkgKhHEbrSt1ludcHTRzU9Ha5H0NHTyAtcxrHEOcR4Oc4EnzYHgrzxXi2S3+ewx1kTrnT0zKqWnB9s2J7i1rvlaf3eUKsPGbt56kuMO4NrgxBVFtPdGtHuZcYZKf7wHKfOB5Vk6aYi/K/NEzXhXKj/7XD/6jf4hem8AzTRjyxtH7l5kUn/a4f/Ub/EL02i6UrCPyY/grOr+Een+UKTcMO3Us0krq7UfNI8vOKuLGSc/klHHELsnpDQG3ov8AZKq8S1Zroqflqqhj2crg4noGA59qPFaVW79brR1tRGzVLw1kr2tHqSDoA4gfgLoNZ7p671jZhZ9R311bQiVs3ZGniZ7doODlrQfEqdMeWJiZnhC18cxxDcODf37Kf0dU/RCnHjN95d3pOm/xKDuDf37Kf0dU/RCnHjN95d3pOm/xKGT78J0+3KlSwiLYzCysIgIiICIiDKuJwQe9fdfTMn1MSp0ri8D/AL1919MyfUxLP1P21uD3P1oT+unrf0TF9CkVUtd/fxfvSVR9Y5Wt0L/XT1v6Ji+hSKqWu/v4v3pKo+scmH3fqHcnj9y6Zb/w+6OpNb7oW+0XON0ltiY+qrGNcRzxsHRuR1Ac4tHxqP1ZjgptMdHb9V60rcR08ETaVsrh0a1g7WU/EAxWZbdtJlDHG7Qk/VGsNp9obvQUEllpLXW1kJdz262tL44s45nuGHcpIPTqTjuXCk3Q2f1nryk0lXW6lvVTIexo6+qt0c1O57xnkY93thk9M4Az0yoc38hk1xb9N7w01tqpbFU0wpblBDJ/OU3ZTvHV2Dy8wJHNggHGfBbHpt+3tzq7BqSxWW51DNJaadcJZXXFpjo3xOmkjp5mhnt5C8uPQt6EHHTrl9Ovbud7X98700fiu0Ha9Fa7o5rFRto7ZdaUzNgZnkjlY7leG+QdWnHnKh5Wr4pRBrbY7TWvqHBEMkUzgB7lk7A17c/2ZA0fKoE2XOkRuVaRrhjH2Nz3NmEmezDy0iMyY/A5sZ8PL0ytGK0+nufhTkrHfw04jII8qsFsPoCi3qZe7zra7XOWahEFDRsp5QxsLez6YBBGAAMNGB3k5yty3W4a6K+3qlueg6m3WWmmaBVUzw4wjySRcue8fg9B3EKUdk9s6DbHT9Rb6KvqLhUVcwmqaiRgYHODcANaM4A6+JPVVZM9Zr9M8p0xTFufCDbDfaup4WtxNM3G4eq5dPVJo4JJH5eYTKzkHXrjIdj5PBVsVpNzuGOvrLvV3TRl8hDa2odLNRXAlgj5nFx5XtB5gCe4jPnX23H2t2y262OqY72yGfUUkBFNXl7hPPV94Ebc9GDxGMcvU9VKmWkePly1LT5+EF7D+/NpH0rD9JXb3p96HV3oep+rK8/NPXavsN7o71a5hDXUUzZoJCwODXjuOD0Pxre75vluZerNWWe5X6GWirYHwTsFFE0uY4YIyG5HQ94XcuKb2iYMeSK1mJRsiItCl3WhPv4sHpOm+tavRLWf3qXz0fU/VuXm1b6uegr6evpXhlRTStmicQCA5pBBwe/qFJtfxBbqV1FUUdRfKN0NRG6KQC3QglrgQRnl6dCs+bFN5iYW48kVidtW2j0ZV691zbtOU/OyGU9pWTNH+Rgb1e74fAechX6ulbZNEaLmrJWso7PZqP2rG/gxsGGsHlJ6AeUlUE293A1RoGSrl0vVU1JLVtayaSSkjlcWtyQAXA4GTnA7+nkXY653c19rWyesuobzHPQdq2V0UVNHFzub3cxaASB347s48iZcVslo/h3HkrSPy5ent1rzQ70ncarc97qmpIrKdp6GldhpiH91oGPO0FXhu1DZdaaOmoZyystF4pMB7O58bxlr2+cdCPIQF5sqQdJb0bjaVsFNYrNfI46CmyIY5aSOUsBJOA5wJxknA8Ey4O7U1MeXt3Etd1fpqv0frqr03ch/SKGqDOfGBIwkFjx5nNIPxr0bhGaaMeWNo/cvOfXWttQ62vMF41FUU9RXQRCJssVMyIloJIDuUDOCT3rdW8RO7LWhovtFgAAf/DYfsrmXFfJEGPJWkynmbhi25lmkldU6g5pHFxxWN7yc/iLjXDhk26gt9TOyqv8AzxQve3NY3GQ0kfgeZQh7Ivdn8+0X7Nh+yvxPxDbrTwSQyXyjLJGFjgLdCMgjB/BUfTzf+ku/H/Dn8G/v2U/o6p+iFbTcvRNp1/pk6fvU1XFSmdk/NTPDX8zc46kHp1VAtEarvmi782+adqo6aubG6IPfC2Qcru8YcCFvvsit2fz7R/s2H7Kllw3tfuq5jyVrXUpx9i3t7+cdQ/OY/sKMOI/ZvS+3WjrfeLHV3SaoqLi2le2qla5oYYpHZADR1ywfvWu+yK3Z/P1H+zYfsrXdfbq6311aYbVqa5U9VSQTiojZHSRxEPDXNzloB7nHolKZYtE2nhy1scxxDSERFpUiIiAiIgyricD/AL1119MyfUxKnSuLwP8AvXXX0zJ9TEs/U/bW4PczoX+unrb0TF9CkVU9d/fxfvSVR9Y5Ws0L/XS1t6Ji+hSKqevPv4v3pKo+scuYfd+odyeP3LpVZmuuw234Qrbb2PEV11PHIWt7nBkxLnv+KLlb8Lgq0RMbJKyN7xGx7g1zz+CCcE/Epp4vrlZ6rUFntNpqCfWOikt0tP3Nj5RG5r2jPuXNfgHpnk8ysyR3WrCNJ1EysdsJp42LZSw2uaBj3TUbqmaKQZaXTEyFrgfD2wBHXxXcVOitPxaJvOmbJaKK2U90p5mvipowxrpJGEcx6eBxj5Oi7XTRI0xZwDjNDAcE9D/Nt/4f/wB4rkWa40d0t9JcaeRr6eoYyWInHc7qD/FefMzuZa4iNaVd2cv1NqPYHWu2t9qIqaqtFFNUUz5ncrRGHc/j+JKB8Twq8UlNVVbmx0tJPUPcQ1rIoy8lx8Og712ernvh1dqCOCaRrJK+pjdyuI52ds44OO8dAceYKz+kuJDbmyaTtlBHYbvRywU0cUtNR0sXI1zWgEhxe3mGRnPf16rdO6c1je2WNW4mdab9S3B+03DzR1l2ElXVWe1xtdFI7q6d5AbET4AOeG+YBRVp7bTc3dWywaz1LuHV2g147eho4BJyRxn3J5WvaGDxAGTjqTkqVtx6Kl3c2LrBpiobUC5U7KmhLval0kbw7s3fiuy0sOe4qM9o9/rFpfR9PpPXtHdLddbLH6lHLSl/aNZ0a1ze9rwOhz06Zys1O7UzXztdbW4ifDtNmdW600hui/aPcGtNzdLEZLXXveXucOUuaOY9XMcGuxnq1zSPg07jd0/djrCz3+KOsqrfNQmn9qxz2U8jHkkdOg5g4Hz4K7/bme5bw7/QbkMtU9v0zYYeyo3zD20zwHBoyOhdl7nHGQ0ADvKkPc3fPSGgNTN0/coLnWVgibJOKKNjhCHe5DuZzepHXA8CFLc1yRMRz8ucTSYmeFETkEgggjvB8FO2xnD7V6xtsGo9VVU9ss045qaCEAVFS38fJGGMPgcEnwwMFdTvfrLSm5+5GnP5PWuWjpy+Kjq6iWJsUlR2krR1DSejQTgnr7Y+ACu5FDFTRMp4WCOGFoYxjR0a0DAAHwBWZs1q1jXEyhjxxMyi2k4e9poIhG/TUlSR+HNXz8x/VeB+5dHqzhl0BcqST1ikr7FV4PZvZMZ4s/2mPycfA4FQPrHfzcm7X+pqbff5rPRtmd6npaVjWhjAegcSCXHHeSfkUtcOm+0t3FwtO418t1PJTxtlpK+oLIO1GcOjdjDS4dCCADjOcquaZqx3bTi2O060rhuJoy+aE1PPYL7C1k7BzxSxnMc8Z7pGHxBx8IIIK11We4w75orU2kbPXWPUVouVzoq4x8lLUtkk7GRh5ug64Dmt+XzqsK1Yrzau5UXrFbahMXDPtVa9yK28z36StjttvjjYw00gY50zyTjJB6BrT8oU2jhf23/8Tf8A5437C7vhV03/ACe2atkksfJU3VzrhLkdcP6R/wC41p+NSPSXWgq7vX2qnna+st4iNTGO9naNLmfKBlY8ua/fPbPDRTHXtjcPP3eLSTdD7j3bTcJlfS08jX0r5Dlz4XtDmknxPXBPlBWoqzPHNpzkq9P6thj6SMfb6lwHiMvjJ+IyD4lWZbMVu+kSz5K9tphYvh42W0dr3bz1+vr7mKv1bLB/R6kMbytDcdMHr1KkX2MO235W+/PR9lfTgx95o+lKj+DE4ld2NQ7a11jgsVHbahtwhmfKauNziCxzQMcrh+MVktbJOSa1lfWtIpEzD5+xh21/K3354PsqP+IDZLRmhdt59QWSS6OrI6qGICoqQ9nK4kHpyhdL7KXcD806e/2En21re5O+WrNe6Wk07eKC0Q0kkzJS+mie1+WHI6lxGPiVlKZotEzPCNrY9cQ3vh22X0ZrzbkX++m5+rDXTQf0ep5GcrOXHTB69SpG9jJtn/558+/6V+uDH3lG+lan/AvxxLbr6j22uFjp7FS26ZtfDM+U1UbnEFjmgYw4fjFV2tktkmtZTrWkUiZhn2Mm2f8A558+/wClRnxH7OaO0BoSnvVg9cvVUleynd6oqe0byFryemB1y0LrPZR7g/m7T/zeT7a1Xc/enVW4Wno7He6S1xU0dQ2oDqaJzX8zQQOpcentiraUzRaNzwrtbHMcQjRERalAiIgIiICuLwP+9fdfTMn1MSp0ri8D/vX3X0zJ9TEs/U/bW4Pe/WhP66et/RMX0KRVS159/F+9JVH1jlazQv8AXT1v6Ji+hSKqmuWudru+taC5xudQAAMk/wA65cw+79Q7k8fuXSHHivrW1NTWzOnrKiWolc1rTJK8ucQ1oaBk+QAAeYL8yxSRO5ZY3xuxnD2kHHxr8LSpX90RqET7GWvULZWkxafEsjsnIkjhIPyOYVxOHe7CTYfTtxqHgNp7fIHhzumInvAH6rPItS27pp4eDaqYJiXTWOvkY7PuOYy4A+BY2Op55eE2ugbO5va0Nz5HHoGZEgAHwHJ+Nedasan/AG2RPMf6VAq5zVVk9U4lxmldISe88xJ/4r5E4BJ8FhnuQfMvpFFJNIIoo3yPd0DGtJJ+ABeixrxbM2iDZ/ZP1XrC5+pmF5r6sOy5tMZA0NiaB1Lug6DvcSti0xcNtt1aF17oLfa732EgikfV0A7aJ2Mhrg9ue7u8FSfWu4GutQ2Ki09qa71c9DQhrooJYgxxIGGuecAvIHcTn5VLHDRryxbVDUVn136stM9QYKunJpnvErQw9Byg94c0g9xB7wsV8M6m2+WmuSN6+E/ae3Q28rdYHQtnusLbjAXQxwMp3Rwl7M80bHYDSRg9B34OMqrXFZoW4aW3FnvstU6rt+oJpKmnle7L2PGOeJ393LcHyEDwX2+57VV+1t/3lhqayz1sN1fX2yPuL6ftQA7Pe13O7IcOntT5io61rrXVWtKimn1Re6i5vpWFkHaNa1sYPfhrQBk4GTjJwFZix9tt1n/aOS+41MOlt9VLQ3ClroMdrTTMmjz3czHBw/eF6OaD1XataaXo9RWeobLBUMBkYHZdDJ+FG4eDgf8An4rzcJwMnoF3GktXX/Sdw9XabvlTbZzjm7GT2snmc05a4fCCp5sXqQhjydkrj674d9Aanrqm5U7a2yV1Q8ySPonjsnPPUkxuBAyevtcKHdX8Lur7cySfTl2t98jb1EL808x8wyS0n/WC5OkuKfUtG1kOprBQXZo6GameaeU/CPbNJ+IKftpt1NL7k09R6yuqaetpQHVFHVNDZGNPQOBBIc3PTIPw4WeZzYvPhdrHdQa8Wy42a5z2y7UU9DWwO5ZYJ2Fr2Hzg/wAfFcrSFln1Hqq1WCmB7W4VcdOCPAOcAT8QyfiVpuNnS9FVaKoNWsiYy4UFUymkkA6yQyZw0nxw4DHk5io54LtN+um5lTf5WZgstIXMJHTtpcsb/u85V8Zt4+9TOPV+1cWjpqehooKOnaIqamibFGPBrGjA/cFV7YHcP134lNTySzf0XUnatpwT0zAcw/8A6w75fOrH61ornc9IXe22WeCnuNXRyQU8sxIZG57S3mOAT0znoFWrRfDhr/TOrbRf6e/acL7fVxz4Es+XBrhzN/yfiMj41kxdvbbulov3bjSa+IrTf8qNn77RRx89TTQ+racY688XtsD4Whw+NUBBBGR3L0/e1jw5j2hzHAgtPiD3hece5mnnaU3Avmni0hlFWPbDnxiJ5oz+qWq7pLeaq+or4lbHgw95o+lKj+DFyOIzaO87nVtkqLVdrdQNt8U0cgqmvJeXuaRjlB/FPevhwYe80fSlR/Bi2beDduxbZVNtp7xbLnWuuEcj4zRiPDQwtBzzuH4w7lVM2jLPb5WRr047kEexR1f+lWn/ANSb7KivdrQFx241NDYbpX0lbNLSMqhJTBwaGuc9uPbAHOWH5VY/2Vmif0b1J+rB/wC4oG4g9f2vcfW9NfbTRVtHBFb46VzKsMDy5r5HE+1cRjDx4+VacVss2+qOFN4xxH0rIcGPvKN9K1P+BdvvltBDufWWqplvslrNujljDW04k5+ctOerhjHL+9dRwY+8o30rU/4FzOILd+u2wrrPTUdipbmLjFLI501Q6Pk5C0YGAc55v3LNbu9We3yujXpx3ND9ibR/pvP+zx9tQpvhoCPbfWMVgiubrk2SjZU9q6HsyOZzhjGT+KpV9llev0Jtvz+T7CiPeHX9TuRqqO/1dshtskdKymEUUpkBDS45yQPxlpxRl7vr8Kb+nr6WloiLQpEREBERAVxeB/3r7r6Zk+piVOlcPgee07Z3dgcC5t4eSPJmGLH8CqOp+2twe9jRLiONnWDfB1rZ9VSqt1Re3aa3mqNQspm1TrbfpKoQl/IJCyYnl5sHHd34KmbVesYNs+Lu86gvtDUm219JFGHxNy7s3QxDtGg+6AfGQR8K+VffuFivr6iuqrVdn1FTK6WV3ZVI5nOOScB3TqVCnHOtxMQlbnjfyiXercObczVsOoJrUy2OiomUghbUGbIa97ubmLW/j92PBaOrG+ufCj+abr/s6r7Sx658KH5puv8As6r7SsjJqNRWUJpudzMProDcnStLwx3LTFwu8NPeoqCtpYKRwdzSF/OYyOmMHnx394Kzt7uTpazcMFfYJ7tTRXsUtbBFRHm7V7pC4NIwMfh57/BfL1y4T/zXdf1Kr7SwblwoD/7TdT/+Oq+0qpiJ+J87Wbn+YVzHctg261NJo3XFq1RHRtrXW6YyindJ2Yky1zcc2Dj3XkKmv1z4UfzRdv1Kr7SeufCj+aLt+pVfaVs5NxrtlXFNfMIj3k11LuJrCfUstsZbXPpo4ewbOZQOQYzzFre/4FOPEHHFINlhJGx4e6na4OaDzN/o/Q+UeZdS658KOCPWW7kH+xU/bXXbmbgWbcTcjb6yaLoKx9vs9XBHD2sZEkhMkfQNyTytYzvPf18nWHmY1GohKOInc+Vg+JZrWbFatYxoa1tI0NAGAB2rOgVA1fzibexuxmrOZwHNTNAz4kzMwFQROk9smf3O10ZV0tv1hZa+ua11LT18Es4cMt5BIC7I8RjK9Ea3TOnK6gnp22i2NjqYXMEkdLHkBzSOZpx58hebCsLsfxEv01aafTmtKaprrfTMEdLXU4DpoWDuY9pI52jwIOQOnVOox2tqamG8RxLStT7CbmWS6yUVLp6e70weWw1dG5rmSN8CQSC047wQpq4U9ptTaMu9w1LqiBtvmnpfUtPR9q178FzXOe/lJA9yABnPet8oN9tqKuPnGr6en6Z5aiCWM/IWrptT8R+2lppnut9bWXuoAPJFSU7mtcfO94AA+DPwKq2TLeO3SyKY6zvbhcaN0p6PaOK2vkAqLjcYWxsz1LY8vcfgGG/KFyeDzTfrLtIy6Sx8tRe6l1USR17JvtI/iwHO/wBZVZ3Y3CvG5Op23W8FlLTRDsqWliy5lNGT1/vOPeT44HdgKzdh4g9o7LY6Cz0dTd201DTR08Q9bne5Y0NHj5l2+O1ccViHK3rN5tLbN194dLbb3Sitt7prnVVNXAZ2toomP5GB3KC7me3GSDjGe4rTPZT7ffmfU/zaD/3lXLfbWkOvdy7hfqMy+t/LHT0QkbyuETG95HgS4uOPOtGU6dNXtju8o2zW3w9GNs9b2bcDTA1BY2VUdP274HR1LWtkY9uMghpI7iCOviq18b2nPUWtLTqeGPEdzpTTzOA/72I9M+cscP1V1fC9uzY9vae92zU0lW2hq3x1FOYITJyygFrwQO7LeXr/AGVsnETu1txuDt2+1WqpuLrrT1MdTR9rROY0kHlcC7PTLXH5AoUx2x5eI4SteL05nlIHBh7zR9KVH8GLQOO7/wCcaS/0aq+nGvnw47yaI0Lt0bHqCevjrPV0s2IaQyN5XBuOoPmK1Tij3G0xuHcLBPpqWrkZQwzsn7enMWC9zCMZ7/clSrS3rb1w5a0enpDKIi1s66vBj7yrfStT/gXF4oNrtVbiXGwz6cbQllDDMyb1RUdmcvcwjHTr7krReHPeXRWhdthYb/LcW1orpp8QUvaN5XcuOuR5CpH9kvth+WvPzD/qWC1clck2rDXE1mkRMoO9jPud+Ts3z4f8lrm4mzWtNB6eF9v7LeKPt2QZgqRI7mdnHTHd0VlPZL7Yflrz8x/6lG/EbvJorXe3XrFYJbi6s9Wwz4npezbytznrk+VW0yZZtG44V2pjiOJVuRZWFqUCIiAiIgKWOG7dOLbjUVTT3ZksliuYaKnsxzOgkbnllDfEYJBHfjGO7CidFy1YtGpdiZrO4ejlqvOh9bQxS0FdYb8Gs52NzHM9jfE8jvbN+MBc7+TWm/0ds/zGL7K8+9stZ3TQGr6fUlojhlmja6OSGbPJNG4Yc046jwIPgQFNHssb9n7zbX87k/5LDfprRP0tNc1ZjlYy50ugLXKyK50ulaGR7eZjKmOnic4eUBwGQuJ6p2u/L6J/XpVRLcfWN315qyp1FezH28oDI4owRHBG33LG564HU+ckla7geQKcdLxzKM5+eIeh/qna7/xGiv16VZ9U7Xj/AOo0V+vSrzvwPIEwPIF3/F/s56/4eh7qza1vuqvRLfJmSlX3t7tuLlVto7cdIVlS8Ethp/U0j3Y6nDW5JXnTgeQLsNN3iv09f6G+WmbsK6hmE0L8ZAcPAjxBGQR4glP8X8u+v+Ho3/JvTn6PWj5jF9lcatdo/SwbX1nrDZMghs0ghpyR4gHoT8AVamcWGoQxofo+0ufj2xFVIAT5hjoov3m3QvG510oaq5UVLQ09DE5lPTQFzgC4gucSe8nA+AD4VXXprzP1eE5zViOEj8Um81s1bQs0fpOY1FsZM2WtrQC1tQ5vVrGA9S0HqT4kDHQda9oi2UpFI1DNa02nciIimiLKwiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIieKAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAUREBERAREQEREBERAREQEREBERAQIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgBERAREQEREBERAREQEwiICIiAiIgIgRAREQEREBERAREQEREBERBhZREBEQoCIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgFERAREQEREBERAREQEWFlAREQEREAIiICIiAiIgIgRAREQEREBERATKJ8aAiIgIngiAiIgIngiAiJ4ICIgQEREBERAKJ4p5kBERARB3oUBETxQERPDKAiIgIiICInggIhRARPFPFARECD/2Q==" alt="">
+    <a class="brand" href="index.html">
+      <img src="images/logo.jpg" alt="">
       <span class="name">Pixel Safe</span>
-    </span>
-    <span class="spacer"></span>
+    </a>
+    <nav class="menu" aria-label="Pages">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="before-and-after.html">Before and after</a>
+    </nav>
     <a class="mail" href="mailto:info@pixelsafeimaging.com">info@pixelsafeimaging.com</a>
   </div>
 </header>
@@ -259,8 +29,14 @@
 <section>
   <div class="strip">DICOM de-identification &amp; re-identification</div>
   <div class="hero">
-    <div class="stack">
+    <div class="stack top">
       <h1>Send studies off-site.<br><span class="blue">Keep the key in-house.</span></h1>
+      <div class="contact">
+        <a class="btn" href="mailto:info@pixelsafeimaging.com?subject=Book%20a%20demo">Book a demo</a>
+        <a class="btn ghost" href="#demo-video">Watch the video</a>
+      </div>
+    </div>
+    <div class="stack text">
       <p class="sub lede">
         Research collaborations, AI vendors and outside readers all need your imaging.
         None of them need your patients. Pixel Safe de-identifies studies on the way out,
@@ -271,21 +47,21 @@
         nothing to stand up on the far end.
       </p>
     </div>
-    <div>
-      <div class="trip" role="img"
-           aria-label="Diagram: studies leave your network de-identified, are processed off-site, and return re-identified. The key stays inside your network.">
-        <div class="zone">
-          <div class="head">YOUR NETWORK</div>
-          <div class="box"><b>PACS / archive</b><span>identified studies</span></div>
-          <div class="box vault"><b>Identity vault</b><span>the mapping — never transmitted</span><span class="note">stored once, reused every study</span></div>
-        </div>
-        <div class="legs"><span class="out">&darr; DE-IDENTIFIED</span><span class="back">RESULTS BACK &uarr;</span></div>
-        <div class="zone off">
-          <div class="head">OFF-SITE</div>
-          <div class="box"><b>Researcher / vendor</b><span>no patient identity, ever</span></div>
-          <p>Reads, annotates, or trains on the images. Sends findings back under the pseudonym it was given.</p>
-        </div>
-      </div>
+    <div class="shot">
+      <figure>
+        <div class="tag">Before</div>
+        <div class="crop"><img src="images/ultrasound-before.jpg" width="960" height="720"
+             alt="The top of an ultrasound image of a kidney, with a made-up patient's name, ID and date of birth in the scanner's banner."></div>
+      </figure>
+      <figure>
+        <div class="tag">After</div>
+        <div class="crop"><img src="images/ultrasound-after.jpg" width="960" height="720"
+             alt="The same part of the image after Pixel Safe: the banner that carried the patient's details is blank, and the scan itself is unchanged."></div>
+      </figure>
+      <p class="paircap">Pixel Safe blanks the scanner&rsquo;s banner, then reads the image again.</p>
+      <p class="credit">Image: The Cancer Imaging Archive, CPTAC-PDA collection
+        (<a href="https://doi.org/10.7937/K9/TCIA.2018.SC20FO18">doi.org/10.7937/K9/TCIA.2018.SC20FO18</a>),
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cropped. The patient details are invented.</p>
     </div>
   </div>
 </section>
@@ -307,7 +83,7 @@
   </figure>
 </section>
 
-<section>
+<section id="demo-video">
   <div class="strip">Demo video</div>
   <div class="demo">
     <video controls controlsList="nodownload" preload="metadata" aria-label="Demo video">
@@ -317,257 +93,20 @@
 </section>
 
 <section>
-  <div class="strip">The round trip</div>
-  <div class="split">
-    <div><h2>Most tools only go one way.</h2></div>
-    <div>
-      <p class="sub lede">
-        De-identifying is the easy half. The hard half is getting the results back and knowing which
-        patient they belong to — without ever having shipped that answer out of the building.
-      </p>
-    </div>
-  </div>
-  <div class="steps">
-    <div class="step">
-      <div class="n">01 &nbsp;OUT</div>
-      <h3>De-identify</h3>
-      <p>Headers rewritten, identifiers replaced with per-project pseudonyms. The same patient
-         maps to the same pseudonym on every future study, so a cohort stays a cohort.</p>
-    </div>
-    <div class="step">
-      <div class="n">02 &nbsp;AWAY</div>
-      <h3>Work happens off-site</h3>
-      <p>The receiving side gets images and nothing else. There is no identity in the payload
-         to leak, subpoena, or lose.</p>
-    </div>
-    <div class="step">
-      <div class="n">03 &nbsp;BACK</div>
-      <h3>Re-identify on return</h3>
-      <p>Results come home under the pseudonym. Pixel Safe restores the real identity from a
-         mapping that never left your network, and records every delivery.</p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="strip">HL7</div>
-  <div class="split">
-    <div><h2>Results often come home as HL7.<br>The report inside is put right too.</h2></div>
-    <div class="stack">
-      <p class="sub lede">
-        An outside reader or AI vendor usually sends findings back as an HL7 result message, with the
-        report carried inside it as a Base64 file. Putting the real patient back in the message&rsquo;s fields
-        isn&rsquo;t enough on its own &mdash; the report still prints the stand-in name, MRN and dates it was given.
-      </p>
-      <p class="lede muted">
-        Pixel Safe takes HL7 result messages over MLLP and works on the whole message: the fields, the
-        file inside, and where the report ends up.
-      </p>
-    </div>
-  </div>
-  <div class="steps">
-    <div class="step">
-      <div class="n">01 &nbsp;THE FIELDS</div>
-      <h3>Every identifier put back</h3>
-      <p>Name, MRN, accession, order numbers and dates go back to the real patient&rsquo;s, from the
-         mapping that never left your network. A value it can&rsquo;t put back exactly holds the message.
-         It never guesses.</p>
-    </div>
-    <div class="step">
-      <div class="n">02 &nbsp;THE FILE</div>
-      <h3>Base64, read by its bytes</h3>
-      <p>The file inside the message is found, put back together when the sender splits it across
-         segments, and recognised by what its bytes are, not the label it came with. A report PDF has the
-         real identity written back inside it, then read again to be sure no stand-in is left.</p>
-    </div>
-    <div class="step">
-      <div class="n">03 &nbsp;THE STUDY</div>
-      <h3>Filed where it belongs</h3>
-      <p>The corrected message goes on to your system. The report can also be filed into the
-         patient&rsquo;s own study on your PACS, next to the images it is about. Every message in and out is
-         kept, so you can see what was sent and send it again.</p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="strip">Starting simpler</div>
-  <div class="split">
-    <div><h2>Most projects don&rsquo;t need the round trip.</h2></div>
-    <div class="stack">
-      <p class="sub lede">
-        Plenty of work is one direction only: here is a set of studies, give them back clean. Point
-        Pixel Safe at a folder and that&rsquo;s what happens — no return leg to design, nothing to stand up
-        on the far end.
-      </p>
-      <p class="lede muted">
-        It is the same engine either way. The same header rules, the same reading of the pixels, the
-        same re-check of the output before a single study is released. The round trip adds a way home
-        for the results; it doesn&rsquo;t change what happens to the images. Start with the folder, and the
-        return leg is there when a project needs it.
-      </p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="strip">Burned-in PHI</div>
-  <div class="split">
-    <div><h2>Some PHI never touches the header.<br>It&rsquo;s burned into the pixels.</h2></div>
-    <div class="stack">
-      <p class="sub lede">
-        Ultrasound captures, secondary captures, screen grabs from a modality console — a name
-        rendered into the image itself passes every header check ever written, because there is
-        nothing in the header to find.
-      </p>
-      <p class="lede muted">
-        Pixel Safe reads the picture. Text found in the pixels is located and blanked, and studies it
-        cannot clear are held rather than released. Blanking by modality and station is available where
-        the layout is known and fixed; where it isn&rsquo;t, the image is read directly.
-      </p>
-    </div>
-  </div>
-  <div class="pair">
-    <figure>
-      <div class="tag">Before</div>
-      <img src="images/ultrasound-before.jpg" width="960" height="720" loading="lazy"
-           alt="An ultrasound image of a kidney with a made-up patient's name, ID, date of birth and exam date in the scanner's banner across the top.">
-    </figure>
-    <figure>
-      <div class="tag">After</div>
-      <img src="images/ultrasound-after.jpg" width="960" height="720" loading="lazy"
-           alt="The same ultrasound image after Pixel Safe: the banner that carried the patient's details is blank, and the scan itself is unchanged.">
-    </figure>
-    <p class="paircap">Pixel Safe blanks the scanner&rsquo;s banner, then reads the image again to make sure nothing readable is left.</p>
-    <p class="credit">Image: The Cancer Imaging Archive, CPTAC-PDA collection
-      (<a href="https://doi.org/10.7937/K9/TCIA.2018.SC20FO18">doi.org/10.7937/K9/TCIA.2018.SC20FO18</a>),
-      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The patient details are invented.</p>
-  </div>
-  <div class="tags">
-    <div class="tag">The header, a few of its tags</div>
-    <table>
-      <thead><tr><th>Tag</th><th>As received</th><th>As Pixel Safe delivers it</th><th></th></tr></thead>
-      <tbody>
-      <tr><th>Patient&#x27;s Name</th><td><mark>SAMPLE^JANE^Q</mark></td><td><mark>Sylvester^RESEARCH21</mark></td><td><span class="same" title="the report carries the same value">in the report</span></td></tr>
-      <tr><th>Patient ID</th><td><mark>00482913</mark></td><td><mark>40616962</mark></td><td><span class="same" title="the report carries the same value">in the report</span></td></tr>
-      <tr><th>Patient&#x27;s Birth Date</th><td><mark>19600115</mark></td><td><mark>19600221</mark></td><td><span class="same" title="the report carries the same value">in the report</span></td></tr>
-      <tr><th>Accession Number</th><td><mark>SMP0001</mark></td><td><mark>PIX63800000001</mark></td><td><span class="same" title="the report carries the same value">in the report</span></td></tr>
-      <tr><th>Study Date</th><td><mark>20260826</mark></td><td><mark>20260727</mark></td><td><span class="same" title="the report carries the same value">in the report</span></td></tr>
-      <tr><th>Institution Name</th><td><mark>SAMPLE IMAGING CENTER</mark></td><td><span class="gone">removed</span></td><td></td></tr>
-      <tr><th>Referring Physician&#x27;s Name</th><td><mark>HAYES^ROBERT</mark></td><td><span class="gone">removed</span></td><td></td></tr>
-      <tr><th>Study Instance UID</th><td><mark>1.3.6.1.4.1.14519.5.2.1.1078.3273.132220854463485495034769662271</mark></td><td><mark>2.25.125931988963080803850865526894553349152</mark></td><td></td></tr>
-      <tr><th>Study Description</th><td>US RENAL LEFT</td><td>US RENAL LEFT</td><td></td></tr>
-      <tr><th>Manufacturer&#x27;s Model Name</th><td>LOGIQE9</td><td>LOGIQE9</td><td></td></tr>
-      </tbody>
-    </table>
-    <p class="tagcap">And the study&rsquo;s header, a few of its tags. The stand-in name, MRN, birth date, accession and
-      study date are the same ones the report carries; the facility and the referring doctor are removed, and the
-      study&rsquo;s own ID is replaced. One patient, one set of replacements, everywhere.</p>
-  </div>
-  <div class="reports">
-    <figure>
-      <div class="tag">The report, as written</div>
-      <pre class="doc">DEPARTMENT OF RADIOLOGY
-
-PATIENT: <mark>Sample, Jane Q</mark>    MRN: <mark>00482913</mark>    ACCESSION: <mark>SMP0001</mark>
-DOB: <mark>01/15/1960</mark>    EXAM DATE: <mark>08/26/2026</mark>
-REFERRING PHYSICIAN: <mark>Robert Hayes,</mark> MD
-
-EXAM: US RENAL, LEFT
-
-CLINICAL HISTORY: 66-year-old woman with left flank pain. Referred by <mark>Dr. Hayes.</mark>
-
-COMPARISON: Renal ultrasound of <mark>03/14/2025.</mark>
-
-TECHNIQUE: Grayscale sonographic images of the left kidney.
-
-FINDINGS: The left kidney measures 11.2 cm in length, with normal cortical thickness
-and echogenicity. No hydronephrosis. No calculus or solid mass. A simple cyst in the
-lower pole measures 1.4 cm, unchanged since <mark>03/14/2025.</mark>
-
-IMPRESSION:
-1. No hydronephrosis.
-2. Stable simple cyst, left lower pole.
-
-Dictated by <mark>Maria Lopez,</mark> MD on <mark>08/26/2026</mark> at 10:42 AM.
-<mark>Electronically signed by Maria Lopez, MD.</mark></pre>
-    </figure>
-    <figure>
-      <div class="tag">As Pixel Safe delivers it</div>
-      <pre class="doc after">DEPARTMENT OF RADIOLOGY
-
-PATIENT: <mark>Sylvester, RESEARCH21</mark>    MRN: <mark>40616962</mark>    ACCESSION: <mark>PIX63800000001</mark>
-DOB: <mark>02/21/1960</mark>    EXAM DATE: <mark>07/27/2026</mark>
-REFERRING PHYSICIAN: <mark>[PROVIDER],</mark> MD
-
-EXAM: US RENAL, LEFT
-
-CLINICAL HISTORY: 66-year-old woman with left flank pain. Referred by <mark>[PROVIDER].</mark>
-
-COMPARISON: Renal ultrasound of <mark>02/12/2025.</mark>
-
-TECHNIQUE: Grayscale sonographic images of the left kidney.
-
-FINDINGS: The left kidney measures 11.2 cm in length, with normal cortical thickness
-and echogenicity. No hydronephrosis. No calculus or solid mass. A simple cyst in the
-lower pole measures 1.4 cm, unchanged since <mark>02/12/2025.</mark>
-
-IMPRESSION:
-1. No hydronephrosis.
-2. Stable simple cyst, left lower pole.
-
-Dictated by <mark>[PROVIDER],</mark> MD on <mark>07/27/2026</mark> at 10:42 AM.</pre>
-    </figure>
-    <p class="repcap">The same study&rsquo;s report, written for the made-up patient. Pixel Safe replaces the patient&rsquo;s
-      name and numbers, shifts the dates and takes out other people&rsquo;s names. The date of birth becomes the same
-      made-up date the images carry, so the report and its images agree. The findings stay as they were.</p>
-  </div>
-</section>
-
-<section>
-  <div class="strip">Verification</div>
-  <div class="split">
-    <div><h2>It doesn&rsquo;t trust its own scrubbing.</h2></div>
-    <div>
-      <p class="sub lede">
-        Scrubbing is table stakes. Going back and re-reading the output is the part that catches what
-        the scrub missed — so that&rsquo;s what it does, on every study, before anything is released.
-      </p>
-    </div>
-  </div>
-  <div class="fig">
-    <div class="cell"><span class="v">139,883</span><span class="k">processed</span></div>
-    <div class="cell"><span class="v">1,128.5</span><span class="k">studies an hour, last 4 h</span></div>
-    <div class="cell"><span class="v">69</span><span class="k">failed</span></div>
-    <div class="cell held"><span class="v">146</span><span class="k">held back</span></div>
-    <div class="figfoot">
-      Demo numbers, from the dashboard in the demo video: seven days on two processing nodes. Held back, by reason:
-      the burned-in text check did not pass (66), patient details were still found in the images (65), burned-in text
-      could not be removed (15). The 69 failed did not finish.
-    </div>
-  </div>
-  <figure class="dash">
-    <img src="images/dashboard-demo.jpg" width="1920" height="1018" loading="lazy"
-         alt="The Pixel Safe dashboard from the demo video: studies processed, failed and held back over seven days, by modality, why each was held, and the work on each processing node.">
-  </figure>
-</section>
-
-<section>
-  <div class="strip">Scope</div>
-  <div class="split">
-    <div><h2>What it handles.</h2></div>
-    <div>
-      <p class="sub lede">
-        Stated plainly, so you can tell in a minute whether it fits what you&rsquo;re trying to do.
-      </p>
-    </div>
-  </div>
-  <div class="scope">
-    <div class="row yes"><span class="mark">HANDLES</span><span class="txt">DICOM studies — headers, private tags, and burned-in pixel text</span></div>
-    <div class="row yes"><span class="mark">HANDLES</span><span class="txt">Reversible pseudonyms with the mapping held inside your network</span></div>
-    <div class="row yes"><span class="mark">HANDLES</span><span class="txt">DICOM objects and report PDFs carried inside HL7 messages as Base64, reassembled and identified by their actual bytes</span></div>
-    <div class="row yes"><span class="mark">HANDLES</span><span class="txt">DICOM structured reports — narrative text inside the report is scrubbed, then re-read before release</span></div>
-    <div class="row yes"><span class="mark">HANDLES</span><span class="txt">Volume work — hundreds of thousands of studies, across multiple processing nodes</span></div>
+  <div class="strip">More detail</div>
+  <div class="steps doors">
+    <a class="step" href="how-it-works.html">
+      <h3>How it works &rarr;</h3>
+      <p>Studies go out de-identified. Results come back to the real patient, including a report inside an HL7 message.</p>
+    </a>
+    <a class="step" href="before-and-after.html">
+      <h3>Before and after &rarr;</h3>
+      <p>One ultrasound study, as received and as delivered: the picture, the header and the report.</p>
+    </a>
+    <a class="step" href="before-and-after.html#verification">
+      <h3>How it checks its work &rarr;</h3>
+      <p>It re-reads the output of every study before anything is released.</p>
+    </a>
   </div>
 </section>
 
