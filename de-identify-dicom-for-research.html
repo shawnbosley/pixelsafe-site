@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De-identify a folder of DICOM studies for research | Pixel Safe</title>
+<meta name="description" content="Point Pixel Safe at a folder of DICOM studies, or give it a list. Get back a de-identified set to share, and the file that links it to your patients, to keep.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pixel Safe">
+<meta property="og:title" content="De-identify a folder of DICOM studies for research | Pixel Safe">
+<meta property="og:description" content="Point Pixel Safe at a folder of DICOM studies, or give it a list. Get back a de-identified set to share, and the file that links it to your patients, to keep.">
+<meta property="og:url" content="https://pixelsafeimaging.com/de-identify-dicom-for-research.html">
+<meta property="og:image" content="https://pixelsafeimaging.com/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pixel Safe. Send studies off-site. Keep the key in-house.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="images/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="site">
+
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html">
+      <img src="images/logo.jpg" alt="">
+      <span class="name">Pixel Safe</span>
+    </a>
+    <nav class="menu" aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="before-and-after.html">Before and after</a>
+      <a href="demo-video.html">Demo video</a>
+      <a href="security-and-setup.html">Security and setup</a>
+    </nav>
+    <a class="mail" href="mailto:info@pixelsafeimaging.com">info@pixelsafeimaging.com</a>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <div class="pagehead">
+    <h1>De-identify a folder of studies for research</h1>
+    <p class="sub lede">What goes in, what comes back, and what you keep.</p>
+  </div>
+</section>
+
+<section id="in-and-out">
+  <div class="strip">In and out</div>
+  <div class="split">
+    <div class="stack">
+      <h2>One part to share.<br>One part to keep.</h2>
+      <p class="sub">
+        Pixel Safe runs inside your own network. Choose the folder the studies are in, and a folder
+        for the result. The originals are read, never changed.
+      </p>
+    </div>
+    <div>
+      <div class="trip" role="img"
+           aria-label="Diagram: a folder of studies goes in. Two things come back: the de-identified studies, to share, and a folder named Results with the linking file and the count of images left out, to keep.">
+        <div class="zone">
+          <div class="head">WHAT GOES IN</div>
+          <div class="box"><b>Your folder of studies</b><span>SAMPLE^JANE^Q</span><span>MRN 00482913, accession SMP0001</span></div>
+        </div>
+        <div class="legs"><span class="out">&darr; DE-IDENTIFIED</span><span class="back">&darr; THE LINK BACK</span></div>
+        <div class="two">
+          <div class="zone off">
+            <div class="head">TO SHARE</div>
+            <div class="box"><b>The studies</b><span>Sylvester^RESEARCH21</span><span>MRN 40616962</span><span>accession PIX63800000001</span></div>
+          </div>
+          <div class="zone">
+            <div class="head">TO KEEP</div>
+            <div class="box vault"><b>Results</b><span>00482913 = 40616962</span><span>SMP0001 = PIX63800000001</span><span class="note">and the count of images left out</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="what-goes-in">
+  <div class="strip">What goes in</div>
+  <div class="split">
+    <div><h2>A folder, or a list.</h2></div>
+    <div>
+      <p class="sub lede">Either way, the project&rsquo;s own rules decide what happens to each study.</p>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="n">01 &nbsp;A FOLDER</div>
+      <h3>The studies you already have</h3>
+      <p>Each study sits in a folder of its own, inside the one you choose. If one of them turns out to
+         hold two studies, or two patients, it is stopped and nothing from it is delivered.</p>
+    </div>
+    <div class="step">
+      <div class="n">02 &nbsp;OR A LIST</div>
+      <h3>The studies you want</h3>
+      <p>A CSV with an accession number or Study UID on each row. Once Pixel Safe is connected to your
+         archive, it looks each one up there. Rows it can&rsquo;t find, and studies listed twice, are
+         reported back to you.</p>
+    </div>
+    <div class="step">
+      <div class="n">03 &nbsp;THE RULES</div>
+      <h3>Each project has its own</h3>
+      <p>Which header tags are removed or replaced, which private tags stay, how far dates move, which
+         images are left out, and whether the report goes too. Two research groups can have different
+         rules.</p>
+    </div>
+  </div>
+</section>
+
+<section id="what-comes-back">
+  <div class="strip">What comes back</div>
+  <div class="split">
+    <div><h2>The studies, the link and the count.</h2></div>
+    <div>
+      <p class="sub lede">Each study appears once it is complete. The linking file and the count follow when the run is finished.</p>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="n">TO SHARE</div>
+      <h3>The de-identified studies</h3>
+      <p>DICOM, in one folder for each study, named by its stand-in accession number. They can be grouped
+         by patient, and NIfTI files can be made from them as well.</p>
+    </div>
+    <div class="step">
+      <div class="n keep">TO KEEP</div>
+      <h3>The linking file</h3>
+      <p>A CSV with the original MRN and accession number of each study, and the stand-in for
+         each.</p>
+    </div>
+    <div class="step">
+      <div class="n keep">TO KEEP</div>
+      <h3>The count</h3>
+      <p>A CSV with a line for each study: how many images it has, and how many were left out for each
+         reason, such as its image type, a scanned document or burned-in text. It carries the
+         original accession number, so keep this one too.</p>
+    </div>
+  </div>
+  <p class="repcap">The linking file and the count are in the folder named Results, inside the folder you chose. Each
+    is written for this run and for the whole project. Pass on the studies and keep Results back. If Pixel Safe sends
+    the studies on for you over SSH, it does not send Results.</p>
+</section>
+
+<section id="same-patient">
+  <div class="strip">Across the project</div>
+  <div class="split">
+    <div><h2>A follow-up scan joins the same patient.</h2></div>
+    <div class="stack">
+      <p class="sub lede">
+        Pixel Safe knows a patient by the MRN. Every study with that MRN gets the same stand-in patient,
+        in this run and in later runs of the same project.
+      </p>
+      <p class="lede muted">
+        Dates move by a number of days set for the project, so the time between two scans stays
+        the same. A project can use one fixed date instead.
+      </p>
+    </div>
+  </div>
+  <div class="tags">
+    <div class="tag">One made-up patient</div>
+    <table>
+      <thead><tr><th>Tag</th><th>As received</th><th>As Pixel Safe delivers it</th><th>In the project</th></tr></thead>
+      <tbody>
+      <tr><th>Patient ID</th><td><mark>00482913</mark></td><td><mark>40616962</mark></td><td><span class="same">same in every study</span></td></tr>
+      <tr><th>Patient&#x27;s Name</th><td><mark>SAMPLE^JANE^Q</mark></td><td><mark>Sylvester^RESEARCH21</mark></td><td><span class="same">same in every study</span></td></tr>
+      <tr><th>Patient&#x27;s Birth Date</th><td><mark>19600115</mark></td><td><mark>19600221</mark></td><td><span class="same">same in every study</span></td></tr>
+      <tr><th>Study Date</th><td><mark>20260826</mark></td><td><mark>20260727</mark></td><td><span class="same">moved, gaps kept</span></td></tr>
+      <tr><th>Accession Number</th><td><mark>SMP0001</mark></td><td><mark>PIX63800000001</mark></td><td><span class="same">one for each study</span></td></tr>
+      </tbody>
+    </table>
+    <p class="tagcap">Run a study again in the same project and it gets the accession number it had before. The rest of
+      this patient&rsquo;s header, the picture and the report are on <a href="before-and-after.html">Before and after</a>.</p>
+  </div>
+</section>
+
+<section id="reports-and-held-images">
+  <div class="strip">Reports and held images</div>
+  <div class="split">
+    <div><h2>Reports can go too. Held pictures wait for a person.</h2></div>
+    <div>
+      <p class="sub lede">Your team decides what happens to each one.</p>
+    </div>
+  </div>
+  <div class="scope">
+    <div class="row yes"><span class="mark">REPORTS</span><span class="txt">The radiology report can go with its study, de-identified with the same stand-ins and saved as a DICOM structured report.</span></div>
+    <div class="row yes"><span class="mark">TEXT</span><span class="txt">Images can be read for burned-in text. One with text found on it is left out and counted. An ultrasound picture that can&rsquo;t be cleared is held for a person instead.</span></div>
+    <div class="row yes"><span class="mark">HELD</span><span class="txt">When an ultrasound picture is held, the rest of its study can still go. If too little of a study is left, all of it is held.</span></div>
+    <div class="row yes"><span class="mark">REVIEW</span><span class="txt">Someone on your side looks at what was held, in Pixel Safe&rsquo;s own viewer, and leaves it out or approves it to be sent. Until then it stays out of the folder you share.</span></div>
+  </div>
+</section>
+
+<section style="border-bottom:0;">
+  <div class="strip">Talk to us</div>
+  <div class="split">
+    <div><h2>Bring one study. See what comes back.</h2></div>
+    <div class="stack">
+      <p class="sub lede">
+        The fastest way to judge this is on your own data, not a slide deck. Send a note and we&rsquo;ll
+        work out whether it fits what you&rsquo;re trying to do.
+      </p>
+      <div class="contact">
+        <a class="btn" href="mailto:info@pixelsafeimaging.com?subject=Pixel%20Safe%20enquiry">Email Pixel Safe</a>
+        <a class="btn ghost" href="mailto:info@pixelsafeimaging.com?subject=Technical%20questions">Ask a technical question</a>
+      </div>
+      <p class="orcopy">Or write to <a href="mailto:info@pixelsafeimaging.com">info@pixelsafeimaging.com</a> directly.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="line">
+    <span>&copy; 2026 Pixel Safe LLC. All rights reserved.</span>
+    <span>pixelsafeimaging.com</span>
+    <span>info@pixelsafeimaging.com</span>
+    <span><a href="https://www.linkedin.com/company/pixel-safe-llc">LinkedIn</a></span>
+  </div>
+</footer>
+
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9dbc82737cc8495ea0602a350dd94ef2"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

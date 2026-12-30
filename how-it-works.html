@@ -34,6 +34,7 @@
       <a href="how-it-works.html" aria-current="page">How it works</a>
       <a href="before-and-after.html">Before and after</a>
       <a href="demo-video.html">Demo video</a>
+      <a href="security-and-setup.html">Security and setup</a>
     </nav>
     <a class="mail" href="mailto:info@pixelsafeimaging.com">info@pixelsafeimaging.com</a>
   </div>
@@ -55,7 +56,7 @@
       <h2>Most tools only go one way.</h2>
       <p class="sub lede">
         De-identifying is the easy half. The hard half is getting the results back and knowing which
-        patient they belong to — without ever having shipped that answer out of the building.
+        patient they belong to, without ever having shipped that answer out of the building.
       </p>
     </div>
     <div>
@@ -64,13 +65,13 @@
         <div class="zone">
           <div class="head">YOUR NETWORK</div>
           <div class="box"><b>PACS / archive</b><span>identified studies</span></div>
-          <div class="box vault"><b>Identity vault</b><span>the mapping — never transmitted</span><span class="note">stored once, reused every study</span></div>
+          <div class="box vault"><b>The link to the real patient</b><span>never sent</span><span class="note">stored once, reused every study</span></div>
         </div>
         <div class="legs"><span class="out">&darr; DE-IDENTIFIED</span><span class="back">RESULTS BACK &uarr;</span></div>
         <div class="zone off">
           <div class="head">OFF-SITE</div>
           <div class="box"><b>Researcher / vendor</b><span>no patient identity, ever</span></div>
-          <p>Reads, annotates, or trains on the images. Sends findings back under the pseudonym it was given.</p>
+          <p>Reads, annotates, or trains on the images. Sends findings back under the stand-in it was given.</p>
         </div>
       </div>
     </div>
@@ -79,20 +80,19 @@
     <div class="step">
       <div class="n">01 &nbsp;OUT</div>
       <h3>De-identify</h3>
-      <p>Headers rewritten, identifiers replaced with per-project pseudonyms. The same patient
-         maps to the same pseudonym on every future study, so a cohort stays a cohort.</p>
+      <p>Headers rewritten, identifiers replaced with each project&rsquo;s own stand-ins. The same patient
+         gets the same stand-in on every later study.</p>
     </div>
     <div class="step">
       <div class="n">02 &nbsp;AWAY</div>
       <h3>Work happens off-site</h3>
-      <p>The receiving side gets images and nothing else. There is no identity in the payload
-         to leak, subpoena, or lose.</p>
+      <p>The receiving side gets images and nothing else. There is no patient identity in what was sent, so there is none to leak or lose.</p>
     </div>
     <div class="step">
       <div class="n">03 &nbsp;BACK</div>
       <h3>Re-identify on return</h3>
-      <p>Results come home under the pseudonym. Pixel Safe restores the real identity from a
-         mapping that never left your network, and records every delivery.</p>
+      <p>Results come home under the stand-in. Pixel Safe puts the real patient back from a
+         link that never left your network, and records every delivery.</p>
     </div>
   </div>
 </section>
@@ -105,7 +105,7 @@
       <p class="sub lede">
         An outside reader or AI vendor usually sends findings back as an HL7 result message, with the
         report carried inside it as a Base64 file. Putting the real patient back in the message&rsquo;s fields
-        isn&rsquo;t enough on its own &mdash; the report still prints the stand-in name, MRN and dates it was given.
+        isn&rsquo;t enough on its own. The report still prints the stand-in name, MRN and dates it was given.
       </p>
       <p class="lede muted">
         Pixel Safe takes HL7 result messages over MLLP and works on the whole message: the fields, the
@@ -118,7 +118,7 @@
       <div class="n">01 &nbsp;THE FIELDS</div>
       <h3>Every identifier put back</h3>
       <p>Name, MRN, accession, order numbers and dates go back to the real patient&rsquo;s, from the
-         mapping that never left your network. A value it can&rsquo;t put back exactly holds the message.
+         link that never left your network. A value it can&rsquo;t put back exactly holds the message.
          It never guesses.</p>
     </div>
     <div class="step">
@@ -145,8 +145,8 @@
     <div class="stack">
       <p class="sub lede">
         Plenty of work is one direction only: here is a set of studies, give them back clean. Point
-        Pixel Safe at a folder and that&rsquo;s what happens — no return leg to design, nothing to stand up
-        on the far end.
+        Pixel Safe at a folder and that&rsquo;s what happens. There is no return trip to design and nothing to install
+        on the far end. <a href="de-identify-dicom-for-research.html">See what goes in and what comes back</a>.
       </p>
       <p class="lede muted">
         It is the same engine either way. The same header rules, the same reading of the pixels, the
@@ -169,11 +169,11 @@
     </div>
   </div>
   <div class="scope">
-    <div class="row yes"><span class="mark">HANDLES</span><span class="txt">DICOM studies — headers, private tags, and burned-in pixel text</span></div>
-    <div class="row yes"><span class="mark">HANDLES</span><span class="txt">Reversible pseudonyms with the mapping held inside your network</span></div>
+    <div class="row yes"><span class="mark">HANDLES</span><span class="txt">DICOM studies: headers, private tags, and burned-in pixel text</span></div>
+    <div class="row yes"><span class="mark">HANDLES</span><span class="txt">Stand-ins that can be turned back into the real patient, with the link held inside your network</span></div>
     <div class="row yes"><span class="mark">HANDLES</span><span class="txt">DICOM objects and report PDFs carried inside HL7 messages as Base64, reassembled and identified by their actual bytes</span></div>
-    <div class="row yes"><span class="mark">HANDLES</span><span class="txt">DICOM structured reports — narrative text inside the report is scrubbed, then re-read before release</span></div>
-    <div class="row yes"><span class="mark">HANDLES</span><span class="txt">Volume work — hundreds of thousands of studies, across multiple processing nodes</span></div>
+    <div class="row yes"><span class="mark">HANDLES</span><span class="txt">DICOM structured reports: the text inside the report is cleaned, then read again before release</span></div>
+    <div class="row yes"><span class="mark">HANDLES</span><span class="txt">Volume work: hundreds of thousands of studies, across several servers</span></div>
   </div>
 </section>
 

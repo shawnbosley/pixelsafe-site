@@ -42,7 +42,7 @@ a{color:var(--accent);}
 a:hover{color:var(--accent-hover);}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 
-.blue{color:var(--accent);}
+.blue{color:var(--hi);}
 .sub{color:var(--ink);font-size:1.08rem;}
 .muted{color:var(--soft);}
 
@@ -119,15 +119,16 @@ section{border-bottom:1px solid var(--rule);}
 
 /* ---------- home: the way into the deeper pages ---------- */
 a.step{text-decoration:none;}
-a.step h3{color:var(--accent);}
-a.step:hover h3{color:var(--accent-hover);}
+a.step h3{color:var(--hi);}
+a.step:hover{background:var(--hover);}
+a.step:hover h3{color:var(--accent);}
 .steps.doors{border-top:0;}
 
 /* ---------- steps ---------- */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);}
 .step{padding:26px 28px;display:flex;flex-direction:column;gap:8px;}
 .step + .step{border-left:1px solid var(--rule);}
-.step .n{font-size:.76rem;font-weight:700;letter-spacing:.09em;color:var(--accent);}
+.step .n{font-size:.76rem;font-weight:700;letter-spacing:.09em;color:var(--dim);}
 .step p{color:var(--soft);font-size:.95rem;}
 
 /* ---------- the ultrasound pair: its caption and credit ---------- */
@@ -165,7 +166,7 @@ a.step:hover h3{color:var(--accent-hover);}
 .tags td:nth-child(2) mark{background:rgba(242,176,60,.16);color:var(--amber);padding:0 2px;}
 .tags td:nth-child(3) mark{background:rgba(104,151,248,.16);color:var(--accent);padding:0 2px;}
 .tags .gone{color:var(--dim);font-style:italic;}
-.tags .same{font-size:.74rem;color:var(--accent);white-space:nowrap;}
+.tags .same{font-size:.74rem;color:var(--soft);white-space:nowrap;}
 .tagcap{padding:16px 28px 18px;color:var(--ink);font-size:.98rem;}
 
 /* ---------- the same study's report: as written / as delivered, the changed words marked ---------- */
@@ -196,8 +197,19 @@ a.step:hover h3{color:var(--accent-hover);}
 .row:nth-child(even){background:var(--zebra);}
 .row:last-child{border-bottom:0;}
 .row .mark{font-size:.74rem;font-weight:700;letter-spacing:.09em;flex:0 0 auto;width:84px;}
-.row.yes .mark{color:var(--accent);}
+.row.yes .mark{color:var(--dim);}
 .row .txt{font-size:.98rem;color:var(--ink);}
+
+/* ---------- security and setup: longer labels, and two tables in the header table's look ---------- */
+.key .mark{width:112px;}
+.scope.first{border-top:0;}
+.needs tbody th,.conns tbody th{color:var(--hi);font-weight:600;}
+.needs table,.conns table{font-size:.95rem;}
+@media (min-width:861px){
+  .conns tbody th{width:14%;}
+  .conns td:nth-child(2){width:17%;}
+  .conns td:nth-child(3){width:31%;}
+}
 
 /* ---------- contact ---------- */
 .contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;}
@@ -212,7 +224,7 @@ a.step:hover h3{color:var(--accent-hover);}
 
 /* ---------- testimonial: one quote, its author under it ---------- */
 .quote{margin:0;padding:34px 28px 32px;display:flex;flex-direction:column;gap:18px;}
-.quote blockquote{margin:0;max-width:64ch;padding-left:20px;border-left:2px solid var(--accent);}
+.quote blockquote{margin:0;max-width:64ch;padding-left:20px;border-left:2px solid var(--edge);}
 .quote blockquote p{font-size:1.16rem;line-height:1.6;color:var(--hi);}
 .quote figcaption{display:flex;flex-direction:column;padding-left:22px;font-size:.92rem;line-height:1.5;color:var(--soft);}
 .quote figcaption b{color:var(--hi);font-weight:600;}
@@ -228,8 +240,12 @@ footer .line{display:flex;flex-wrap:wrap;gap:8px 26px;padding:14px 28px 16px;col
 }
 
 /* ---------- narrow screens: one column, rules between ---------- */
-@media (max-width:960px){
-  .menu a{padding:0 9px;}
+@media (max-width:1060px){
+  .bar{flex-wrap:wrap;min-height:0;}
+  .bar .brand{padding-top:14px;padding-bottom:14px;}
+  .bar a.mail{margin-left:auto;}
+  .menu{order:3;flex:1 1 100%;justify-content:flex-start;flex-wrap:wrap;border-top:1px solid var(--rule);padding:0 14px;}
+  .menu a{padding:9px 6px;font-size:clamp(.8rem,3.65vw,.88rem);}
 }
 @media (max-width:860px){
   .hero,.split{grid-template-columns:minmax(0,1fr);}
@@ -246,18 +262,14 @@ footer .line{display:flex;flex-wrap:wrap;gap:8px 26px;padding:14px 28px 16px;col
   .pair figure + figure{border-left:0;border-top:1px solid var(--rule);}
   .pair .tag,.pair .paircap,.pair .credit{padding-left:20px;padding-right:20px;}
   .step + .step{border-left:0;border-top:1px solid var(--rule);}
-  .bar{flex-wrap:wrap;min-height:0;}
-  .bar .brand{padding-top:14px;padding-bottom:14px;}
-  .bar a.mail{margin-left:auto;}
-  .menu{order:3;flex:1 1 100%;justify-content:flex-start;flex-wrap:wrap;border-top:1px solid var(--rule);padding:0 14px;}
-  .menu a{padding:9px 6px;font-size:clamp(.8rem,3.65vw,.88rem);}
   .tagcap,.tags .tag{padding-left:20px;}
   .tags tbody tr > :first-child{padding-left:0;}
   .tags thead{display:none;}
   .tags tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 12px;padding:10px 20px;
                  border-bottom:1px solid var(--rule-soft);}
   .tags tbody th,.tags tbody td{padding:0;border:0;width:auto;}
-  .tags tbody th,.tags td:nth-child(4){grid-column:1/-1;}
+  .tags tbody th,.tags td:nth-child(4),.needs td,.conns td{grid-column:1/-1;}
+  .conns td:nth-child(2){color:var(--soft);}
   .reports{grid-template-columns:minmax(0,1fr);}
   .reports figure + figure{border-left:0;border-top:1px solid var(--rule);}
   .reports .tag,.doc,.repcap{padding-left:20px;padding-right:20px;}
@@ -269,4 +281,19 @@ footer .line{display:flex;flex-wrap:wrap;gap:8px 26px;padding:14px 28px 16px;col
   .bar .brand{padding:14px 20px;border-right:0;}
   .bar a.mail{flex:1 1 100%;border-left:0;border-top:1px solid var(--rule);padding:10px 20px;}
   .row{flex-direction:column;gap:2px;}
+}
+
+/* ---------- burned-in names on ultrasound: the box for the layout, outlined on the picture (70 of its 720 rows) ---------- */
+.pair .pic{position:relative;}
+.pair .boxline{position:absolute;left:0;top:0;width:100%;height:9.73%;border:3px solid var(--accent);}
+
+/* ---------- a folder for research: what goes in, what comes back ---------- */
+.trip .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.trip .two .box span{overflow-wrap:anywhere;}
+.step .n.keep{color:var(--amber);}
+@media (max-width:860px){
+  .pair .boxline{border-width:2px;}
+}
+@media (max-width:480px){
+  .trip .two{grid-template-columns:minmax(0,1fr);}
 }

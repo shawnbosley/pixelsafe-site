@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burned-in PHI on ultrasound: DICOM de-identification | Pixel Safe</title>
+<meta name="description" content="How Pixel Safe takes burned-in patient names off DICOM ultrasound pictures, and holds pictures from a scanner it has not seen before for a person to check.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pixel Safe">
+<meta property="og:title" content="Burned-in PHI on ultrasound: DICOM de-identification | Pixel Safe">
+<meta property="og:description" content="How Pixel Safe takes burned-in patient names off DICOM ultrasound pictures, and holds pictures from a scanner it has not seen before for a person to check.">
+<meta property="og:url" content="https://pixelsafeimaging.com/burned-in-phi-ultrasound.html">
+<meta property="og:image" content="https://pixelsafeimaging.com/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pixel Safe. Send studies off-site. Keep the key in-house.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="images/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="site">
+
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html">
+      <img src="images/logo.jpg" alt="">
+      <span class="name">Pixel Safe</span>
+    </a>
+    <nav class="menu" aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="before-and-after.html">Before and after</a>
+      <a href="demo-video.html">Demo video</a>
+      <a href="security-and-setup.html">Security and setup</a>
+    </nav>
+    <a class="mail" href="mailto:info@pixelsafeimaging.com">info@pixelsafeimaging.com</a>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <div class="pagehead">
+    <h1>Burned-in patient names on ultrasound</h1>
+    <p class="sub lede">An ultrasound scanner can draw the patient&rsquo;s name into the picture itself. This is how Pixel Safe
+      takes it out, and what it does with a scanner it has not seen before.</p>
+  </div>
+</section>
+
+<section>
+  <div class="strip">Burned-in PHI on ultrasound</div>
+  <div class="split">
+    <div><h2>Cleaning the header does not clean the picture.</h2></div>
+    <div class="stack">
+      <p class="sub lede">
+        The scanner&rsquo;s banner can carry the patient&rsquo;s name, ID and date of birth, the exam date and the
+        hospital&rsquo;s name. They are part of the image, so they are still there after the DICOM header has been cleaned.
+      </p>
+      <p class="lede muted">
+        The header&rsquo;s Burned In Annotation tag does not say where the name is, so Pixel Safe does not rely on it.
+        An ultrasound picture goes out only if its layout is known, or a person has approved it.
+      </p>
+    </div>
+  </div>
+  <div class="pair">
+    <figure>
+      <div class="tag">Before, with the box outlined</div>
+      <div class="pic">
+        <img src="images/ultrasound-before.jpg" width="960" height="720"
+             alt="An ultrasound image of a kidney. A blue outline marks the banner across the top, which has a made-up patient's name, ID, date of birth and exam date.">
+        <span class="boxline"></span>
+      </div>
+    </figure>
+    <figure>
+      <div class="tag">After</div>
+      <div class="pic">
+        <img src="images/ultrasound-after.jpg" width="960" height="720"
+             alt="The same ultrasound image after Pixel Safe: the banner across the top is solid black.">
+      </div>
+    </figure>
+    <p class="paircap">The blue outline, added here, is the box for this scanner&rsquo;s layout. Pixel Safe blanks
+      everything inside it.</p>
+    <p class="credit">Image: The Cancer Imaging Archive, CPTAC-PDA collection
+      (<a href="https://doi.org/10.7937/K9/TCIA.2018.SC20FO18">doi.org/10.7937/K9/TCIA.2018.SC20FO18</a>),
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The patient details are invented.</p>
+  </div>
+</section>
+
+<section>
+  <div class="strip">How the name is taken out</div>
+  <div class="steps doors">
+    <div class="step">
+      <span class="n">01</span>
+      <h3>Know the layout</h3>
+      <p>A layout is the scanner&rsquo;s maker, model and picture size. For a layout it knows, Pixel Safe has a measured
+        box over the place where the patient&rsquo;s details are written.</p>
+    </div>
+    <div class="step">
+      <span class="n">02</span>
+      <h3>Blank the box</h3>
+      <p>The box is painted solid black in the picture itself, not laid over it. A clip gets the same box in every
+        frame.</p>
+    </div>
+    <div class="step">
+      <span class="n">03</span>
+      <h3>Read the picture again</h3>
+      <p>With the project&rsquo;s text check on, Pixel Safe reads the blanked picture for dates, ID numbers, this
+        patient&rsquo;s own details and the hospital&rsquo;s name. On a clip it reads frames spread evenly through it.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="strip">A scanner it has not seen before</div>
+  <div class="split">
+    <div><h2>It does not guess where the name is. It holds the picture.</h2></div>
+    <div class="stack">
+      <p class="sub lede">
+        A model that is new to Pixel Safe is a layout it does not know. So is a known model at a new picture size. Those pictures wait for a person, and the rest of the study goes on.
+      </p>
+      <p class="lede muted">
+        If every picture in a study is held, nothing from that study goes out. Once the layout is learned, the study can
+        be run again.
+      </p>
+    </div>
+  </div>
+  <div class="scope">
+    <div class="row yes"><span class="mark">LOOK</span><span class="txt">A person opens the picture on the review screen.
+      Every frame has to be viewed before it can be approved.</span></div>
+    <div class="row yes"><span class="mark">MARK</span><span class="txt">They draw a box over anything that names the
+      patient.</span></div>
+    <div class="row yes"><span class="mark">DECIDE</span><span class="txt">Approve it, and it goes out after the rest of
+      its study, with those boxes blacked out. Leave it out, and it is never sent. Each choice is recorded with the person&rsquo;s name, the PC and
+      the time.</span></div>
+    <div class="row yes"><span class="mark">LEARN</span><span class="txt">After at least five studies are approved with
+      the same box, a person looks at those pictures again and confirms the layout. From then on its pictures go out with
+      the box blacked out, without waiting for a person.</span></div>
+    <div class="row yes"><span class="mark">UNDO</span><span class="txt">A learned layout can be turned off. Its pictures
+      then wait for a person again.</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="strip">When a picture cannot be cleared</div>
+  <div class="split">
+    <div><h2>What it cannot clear, it holds.</h2></div>
+    <div class="stack">
+      <p class="sub lede">
+        If the text check finds something it looks for, or cannot read the picture, that picture is held for a person. If the blanking itself fails, the whole study is held.
+      </p>
+      <p class="lede muted">
+        Compressed pictures go through the same steps. They are opened, blanked, and written again as JPEG or in the
+        format the project sets.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="strip">More detail</div>
+  <div class="steps doors">
+    <a class="step" href="before-and-after.html">
+      <h3>Before and after &rarr;</h3>
+      <p>The same study&rsquo;s header and report, as received and as delivered.</p>
+    </a>
+    <a class="step" href="before-and-after.html#verification">
+      <h3>How it checks its work &rarr;</h3>
+      <p>It re-reads the output of every study before anything is released.</p>
+    </a>
+    <a class="step" href="de-identify-dicom-for-research.html#what-goes-in">
+      <h3>Each project has its own rules &rarr;</h3>
+      <p>Which header tags are removed, how far dates move and which images are left out. A trial can be its own
+        project.</p>
+    </a>
+  </div>
+</section>
+
+<section style="border-bottom:0;">
+  <div class="strip">Talk to us</div>
+  <div class="split">
+    <div><h2>Bring one study. See what comes back.</h2></div>
+    <div class="stack">
+      <p class="sub lede">
+        The fastest way to judge this is on your own data, not a slide deck. Send a note and we&rsquo;ll
+        work out whether it fits what you&rsquo;re trying to do.
+      </p>
+      <div class="contact">
+        <a class="btn" href="mailto:info@pixelsafeimaging.com?subject=Pixel%20Safe%20enquiry">Email Pixel Safe</a>
+        <a class="btn ghost" href="mailto:info@pixelsafeimaging.com?subject=Technical%20questions">Ask a technical question</a>
+      </div>
+      <p class="orcopy">Or write to <a href="mailto:info@pixelsafeimaging.com">info@pixelsafeimaging.com</a> directly.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="line">
+    <span>&copy; 2026 Pixel Safe LLC. All rights reserved.</span>
+    <span>pixelsafeimaging.com</span>
+    <span>info@pixelsafeimaging.com</span>
+    <span><a href="https://www.linkedin.com/company/pixel-safe-llc">LinkedIn</a></span>
+  </div>
+</footer>
+
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9dbc82737cc8495ea0602a350dd94ef2"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

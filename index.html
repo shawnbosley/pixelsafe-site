@@ -45,6 +45,7 @@
       <a href="how-it-works.html">How it works</a>
       <a href="before-and-after.html">Before and after</a>
       <a href="demo-video.html">Demo video</a>
+      <a href="security-and-setup.html">Security and setup</a>
     </nav>
     <a class="mail" href="mailto:info@pixelsafeimaging.com">info@pixelsafeimaging.com</a>
   </div>
@@ -66,11 +67,10 @@
       <p class="sub lede">
         Research collaborations, AI vendors and outside readers all need your imaging.
         None of them need your patients. Pixel Safe de-identifies studies on the way out,
-        re-identifies the results on the way back, and never lets the linkage leave your network.
+        re-identifies the results on the way back, and never lets the link to the real patient leave your network.
       </p>
       <p class="lede muted">
-        Or point it at a folder and get a de-identified set back. Same engine, one direction,
-        nothing to stand up on the far end.
+        Or point it at a folder and get a de-identified set back.
       </p>
     </div>
     <div class="shot">
@@ -110,12 +110,29 @@
 </section>
 
 <section>
+  <div class="strip">Who it&rsquo;s for</div>
+  <div class="steps doors">
+    <a class="step" href="de-identify-dicom-for-research.html">
+      <h3>Hospital research groups &rarr;</h3>
+      <p>Point it at a folder of studies, or give it a list. Get a de-identified set to share. The file that links it to
+        your patients stays with you.</p>
+    </a>
+    <a class="step" href="burned-in-phi-ultrasound.html">
+      <h3>Imaging trial companies &rarr;</h3>
+      <p>Ultrasound scanners can write the patient&rsquo;s name into the picture. Pixel Safe blanks it. A picture from a
+        scanner it has not seen before waits for a person.</p>
+    </a>
+    <a class="step" href="how-it-works.html">
+      <h3>AI companies &rarr;</h3>
+      <p>The hospital sends you de-identified studies. Your results go back, and Pixel Safe puts the real patient
+        on them inside the hospital.</p>
+    </a>
+  </div>
+</section>
+
+<section>
   <div class="strip">More detail</div>
   <div class="steps doors">
-    <a class="step" href="how-it-works.html">
-      <h3>How it works &rarr;</h3>
-      <p>Studies go out de-identified. Results come back to the real patient, including a report inside an HL7 message.</p>
-    </a>
     <a class="step" href="before-and-after.html">
       <h3>Before and after &rarr;</h3>
       <p>One ultrasound study, as received and as delivered: the picture, the header and the report.</p>
@@ -123,6 +140,10 @@
     <a class="step" href="before-and-after.html#verification">
       <h3>How it checks its work &rarr;</h3>
       <p>It re-reads the output of every study before anything is released.</p>
+    </a>
+    <a class="step" href="security-and-setup.html">
+      <h3>Security and setup &rarr;</h3>
+      <p>For your IT and security team: where it runs, what it needs, what leaves your network and what is recorded.</p>
     </a>
   </div>
 </section>

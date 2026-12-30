@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security and setup | Pixel Safe</title>
+<meta name="description" content="For your IT and security team: where Pixel Safe runs, what it needs, what leaves your network, and what is recorded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pixel Safe">
+<meta property="og:title" content="Security and setup | Pixel Safe">
+<meta property="og:description" content="For your IT and security team: where Pixel Safe runs, what it needs, what leaves your network, and what is recorded.">
+<meta property="og:url" content="https://pixelsafeimaging.com/security-and-setup.html">
+<meta property="og:image" content="https://pixelsafeimaging.com/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pixel Safe. Send studies off-site. Keep the key in-house.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="images/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="site">
+
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html">
+      <img src="images/logo.jpg" alt="">
+      <span class="name">Pixel Safe</span>
+    </a>
+    <nav class="menu" aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="before-and-after.html">Before and after</a>
+      <a href="demo-video.html">Demo video</a>
+      <a href="security-and-setup.html" aria-current="page">Security and setup</a>
+    </nav>
+    <a class="mail" href="mailto:info@pixelsafeimaging.com">info@pixelsafeimaging.com</a>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <div class="pagehead">
+    <h1>Security and setup</h1>
+    <p class="sub lede">For your IT and security team: where Pixel Safe runs, what it needs, what leaves your network, and what is recorded.</p>
+  </div>
+</section>
+
+<section id="one-minute">
+  <div class="strip">In one minute</div>
+  <div class="scope key first">
+    <div class="row yes"><span class="mark">RUNS ON</span><span class="txt">Your own Windows servers and your own SQL Server. One server or several.</span></div>
+    <div class="row yes"><span class="mark">INTERNET</span><span class="txt">None needed to run. Pixel Safe never contacts us: no usage data, no online license check, no updates of its own.</span></div>
+    <div class="row yes"><span class="mark">LEAVES</span><span class="txt">A de-identification project sends only de-identified studies, and only to the destinations you name.</span></div>
+    <div class="row yes"><span class="mark">STAYS</span><span class="txt">The link between the real patient and the de-identified one. It is never sent.</span></div>
+    <div class="row yes"><span class="mark">COMES BACK</span><span class="txt">Results are matched to the real patient inside your network, then passed on to your own PACS or HL7 system.</span></div>
+    <div class="row yes"><span class="mark">SIGN-IN</span><span class="txt">The app opens only with a user name and a password. Your team adds its own people.</span></div>
+    <div class="row yes"><span class="mark">RECORDED</span><span class="txt">Every try to sign in, changes to settings, who opened or exported patient data, and where each study was sent.</span></div>
+    <div class="row yes"><span class="mark">SETUP</span><span class="txt">One setup file installs, updates and removes it.</span></div>
+  </div>
+</section>
+
+<section id="where-it-runs">
+  <div class="strip">Where it runs</div>
+  <div class="split">
+    <div><h2>On your servers,<br>inside your network.</h2></div>
+    <div class="stack">
+      <p class="sub lede">Pixel Safe is a Windows desktop app and a set of Windows services. They run on your servers and keep their settings and records in your SQL Server. When the volume grows, add a server: the servers share one queue of work.</p>
+      <p class="lede muted">There is no web server and no web page to publish.</p>
+    </div>
+  </div>
+  <div class="tags needs">
+    <div class="tag">What it needs</div>
+    <table>
+      <tbody>
+        <tr><th scope="row">Windows</th><td>Windows Server 2019 or 2022, 64-bit</td></tr>
+        <tr><th scope="row">.NET</th><td>.NET Framework 4.8</td></tr>
+        <tr><th scope="row">SQL Server</th><td>SQL Server 2019 or later, yours. It can be on its own server.</td></tr>
+        <tr><th scope="row">Processor and memory</th><td>From 8 processors and 24 GB for work on the DICOM header, and from 16 processors and 48 GB for ultrasound, at 100,000 to 250,000 studies a year. To check images for text: at least 10 physical cores and 64 GB.</td></tr>
+        <tr><th scope="row">Disk</th><td>From 500 GB of working disk on each server, plus 2 TB or more for the studies passing through.</td></tr>
+        <tr><th scope="row">Service account</th><td>One Windows account of yours. A group managed account works. Setup lets it read, write and run procedures in Pixel Safe&rsquo;s own database, and nothing else on that SQL Server.</td></tr>
+        <tr><th scope="row">People</th><td>With a Windows sign-in to SQL Server, your database team also lets in the people who use the app.</td></tr>
+        <tr><th scope="row">License</th><td>A signed license from us, checked on your own server.</td></tr>
+      </tbody>
+    </table>
+    <p class="tagcap">The sizes are where to start. The server sizing paper has the rest, for each volume and for the database server.</p>
+  </div>
+</section>
+
+<section id="connections">
+  <div class="strip">Connections</div>
+  <div class="split">
+    <div><h2>What comes in,<br>and what goes out.</h2></div>
+    <div class="stack">
+      <p class="sub lede">SQL Server is always used. The others are there only when a project needs them, and only for the systems your team sets up. Everything else out to the internet can stay blocked.</p>
+    </div>
+  </div>
+  <div class="tags conns">
+    <table>
+      <thead><tr><th scope="col">Connection</th><th scope="col">Which way</th><th scope="col">What for</th><th scope="col">How it is guarded</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">DICOM</th><td>In</td><td>Studies and results sent to Pixel Safe</td><td>The sender must be on the project&rsquo;s list, by AE title and by address. Anyone else is refused, and nothing is saved.</td></tr>
+        <tr><th scope="row">HL7</th><td>In, then on to your own HL7 system</td><td>Results that come back as HL7 messages</td><td>Only the addresses your team lists are let in.</td></tr>
+        <tr><th scope="row">DICOM</th><td>Out</td><td>Asking your PACS for studies, and sending studies and results on</td><td>Only to the AE title and address your team sets.</td></tr>
+        <tr><th scope="row">HTTPS</th><td>Out</td><td>Sending studies to an outside DICOMweb store or transfer service, and fetching results</td><td>Encrypted. Unless your team allows it for a test system, plain HTTP is refused and the far end&rsquo;s certificate must be valid.</td></tr>
+        <tr><th scope="row">SFTP</th><td>Out</td><td>Delivering de-identified studies to an outside server</td><td>Encrypted. Nothing is sent unless the server&rsquo;s key matches the fingerprint your team entered.</td></tr>
+        <tr><th scope="row">SQL Server</th><td>Out</td><td>Settings, the queue of work and the records</td><td>With a Windows sign-in or a SQL login. The connection can be encrypted.</td></tr>
+        <tr><th scope="row">Shared folders</th><td>In and out</td><td>Reading studies from a folder and writing them to one</td><td>With the rights you give the service account.</td></tr>
+      </tbody>
+    </table>
+    <p class="tagcap">The address check on DICOM and HL7 senders is on unless your team turns it off for one of them.</p>
+  </div>
+</section>
+
+<section id="records">
+  <div class="strip">Who can use it, and what is recorded</div>
+  <div class="split">
+    <div><h2>People sign in.<br>What they do is recorded.</h2></div>
+    <div class="stack">
+      <p class="sub lede">The app opens on a sign-in. Your team adds its own people, and each of them chooses a password the first time. A person who leaves is turned off, not deleted, so the records keep their name.</p>
+    </div>
+  </div>
+  <div class="scope key">
+    <div class="row yes"><span class="mark">PASSWORDS</span><span class="txt">People&rsquo;s passwords are kept only as a salted one-way hash (PBKDF2 with SHA-512). Passwords typed in for other systems are never saved as plain text.</span></div>
+    <div class="row yes"><span class="mark">SIGN-INS</span><span class="txt">Every try, good or bad: the name typed, the result, the PC and the time.</span></div>
+    <div class="row yes"><span class="mark">SETTINGS</span><span class="txt">Who changed one in the app, on which PC, when, and what it was before and after. A password shows only as changed.</span></div>
+    <div class="row yes"><span class="mark">PATIENT DATA</span><span class="txt">Who opened, copied or saved it, on which PC and when. A copy or a save that cannot be recorded is not made.</span></div>
+    <div class="row yes"><span class="mark">STUDIES</span><span class="txt">A timeline for each one: de-identified, checked, held, and each place it was sent.</span></div>
+    <div class="row yes"><span class="mark">KEPT</span><span class="txt">Database rules refuse changes to these records. Those for settings and patient data are kept for six years, or for as long as your team sets.</span></div>
+    <div class="row yes"><span class="mark">LOG FILES</span><span class="txt">They name a study by Pixel Safe&rsquo;s own record number, not by patient name, MRN, birth date or accession number.</span></div>
+  </div>
+</section>
+
+<section id="your-team">
+  <div class="strip">Set by your team</div>
+  <div class="split">
+    <div><h2>What stays<br>in your hands.</h2></div>
+    <div class="stack">
+      <p class="sub lede">Pixel Safe runs inside what you already have. These are yours to set.</p>
+    </div>
+  </div>
+  <div class="scope key">
+    <div class="row yes"><span class="mark">DISKS</span><span class="txt">Encryption of the disks and of the SQL Server database.</span></div>
+    <div class="row yes"><span class="mark">NETWORK</span><span class="txt">DICOM and HL7 traffic stays on your own network or inside a VPN. One firewall opening for each outside destination.</span></div>
+    <div class="row yes"><span class="mark">ACCESS</span><span class="txt">Who can read Pixel Safe&rsquo;s database and its working folders. They hold real patient data.</span></div>
+    <div class="row yes"><span class="mark">ANTIVIRUS</span><span class="txt">Real-time scanning leaves out Pixel Safe&rsquo;s program and working folders.</span></div>
+    <div class="row yes"><span class="mark">BACKUP</span><span class="txt">Your SQL Server backups take in Pixel Safe&rsquo;s database. Make a fresh one before each update.</span></div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="strip">Install and update</div>
+  <div class="steps doors">
+    <div class="step">
+      <div class="n">INSTALL</div>
+      <h3>One setup file</h3>
+      <p>A Windows administrator runs it on each server. It checks the server first, and nothing changes until they press Install. It brings everything but Windows, .NET Framework and SQL Server, and downloads nothing. It adds one Windows Firewall rule, so studies can reach the DICOM receiver, and lets the service account run as a service.</p>
+    </div>
+    <div class="step">
+      <div class="n">UPDATE</div>
+      <h3>A newer setup file</h3>
+      <p>It stops that server&rsquo;s services, brings the database up to date, replaces the programs and starts the services again. Your settings, folders and service account stay as they are.</p>
+    </div>
+    <div class="step">
+      <div class="n">REMOVE</div>
+      <h3>The programs go, the data stays</h3>
+      <p>Uninstalling takes off the programs and the services. The database, the working folders and the studies in them stay with you.</p>
+    </div>
+  </div>
+</section>
+
+<section id="talk" style="border-bottom:0;">
+  <div class="strip">Talk to us</div>
+  <div class="split">
+    <div><h2>Questions from<br>your security team?</h2></div>
+    <div class="stack">
+      <p class="sub lede">Send them to us. We can also send you the server sizing paper and the DICOM conformance statement.</p>
+      <div class="contact">
+        <a class="btn" href="mailto:info@pixelsafeimaging.com?subject=Technical%20questions">Ask a technical question</a>
+        <a class="btn ghost" href="mailto:info@pixelsafeimaging.com?subject=Book%20a%20demo">Book a demo</a>
+      </div>
+      <p class="orcopy">Or write to <a href="mailto:info@pixelsafeimaging.com">info@pixelsafeimaging.com</a> directly.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="line">
+    <span>&copy; 2026 Pixel Safe LLC. All rights reserved.</span>
+    <span>pixelsafeimaging.com</span>
+    <span>info@pixelsafeimaging.com</span>
+    <span><a href="https://www.linkedin.com/company/pixel-safe-llc">LinkedIn</a></span>
+  </div>
+</footer>
+
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9dbc82737cc8495ea0602a350dd94ef2"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
