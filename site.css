@@ -1,36 +1,29 @@
 /* Square edges, flat panels split by thin rules, each section headed by a strip in bold words, one font (2026-10).
-   The colours (2026-12): a white page, a black top, forest green buttons. Every colour name is in this first list. */
+   The colours (2026-12): the black and gray of the program, forest green buttons. Every colour name is in this first list. */
 :root{
-  --page:#eef0f2;
-  --ground:#ffffff;
-  --bar:#f4f5f7;
-  --raised:#f7f8f9;
-  --zebra:#fafafb;
-  --hover:#eef0f2;
-  --rule:#d3d7dc;
-  --rule-soft:#e6e8eb;
-  --edge:#8b929c;
-  --edge-hover:#5e656f;
-  --ink:#24272c;
-  --hi:#0b0d10;
-  --soft:#3e434a;
-  --dim:#575d65;
-  --accent:#1f6b30;
-  --accent-hover:#174f24;
+  color-scheme:dark;
+  --page:#0a0a0b;
+  --ground:#101011;
+  --bar:#1c1c1e;
+  --raised:#161617;
+  --zebra:#151516;
+  --hover:#1e1e20;
+  --rule:#303033;
+  --rule-soft:#222224;
+  --edge:#66666c;
+  --edge-hover:#8a8a91;
+  --ink:#dcdcde;
+  --hi:#f5f5f6;
+  --soft:#bababe;
+  --dim:#9a9a9f;
+  --accent:#57c98a;
+  --accent-hover:#8addb0;
   --fill:#2a7f3b;
-  --fill-hover:#236b32;
-  --amber:#8a5d00;
+  --fill-hover:#267538;
+  --amber:#f2b03c;
   --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
   --wrap:1120px;
 }
-/* the black top: the bar with the logo and the first section of a page take these values in place of the list above */
-header,main>section:first-of-type{
-  --ground:#0b0b0c;--bar:#161617;--raised:#131314;--zebra:#131314;--hover:#222224;
-  --rule:#303033;--rule-soft:#222224;--edge:#66666d;--edge-hover:#8a8a91;
-  --ink:#dcdcde;--hi:#ffffff;--soft:#bababe;--dim:#9a9a9f;
-  --accent:#57c98a;--accent-hover:#8addb0;
-}
-main>section:first-of-type{background:var(--ground);}
 *{box-sizing:border-box;}
 body{
   margin:0;background:var(--page);color:var(--ink);
@@ -162,7 +155,7 @@ a.step:hover h3{color:var(--accent);}
 .tags tbody th{font-weight:400;color:var(--soft);width:24%;}
 .tags tbody tr:nth-child(even){background:var(--zebra);}
 .tags td:nth-child(2) mark{background:rgba(242,176,60,.16);color:var(--amber);padding:0 2px;}
-.tags td:nth-child(3) mark{background:rgba(31,107,48,.16);color:var(--accent);padding:0 2px;}
+.tags td:nth-child(3) mark{background:rgba(87,201,138,.16);color:var(--accent);padding:0 2px;}
 .tags .gone{color:var(--dim);font-style:italic;}
 .tags .same{font-size:.74rem;color:var(--soft);white-space:nowrap;}
 .tagcap{padding:16px 28px 18px;color:var(--ink);font-size:.98rem;}
@@ -176,7 +169,7 @@ a.step:hover h3{color:var(--accent);}
 .doc{margin:0;padding:18px 28px 20px;font-family:var(--sans);font-size:.84rem;line-height:1.6;color:var(--ink);
      white-space:pre-wrap;overflow-wrap:anywhere;}
 .doc mark{background:rgba(242,176,60,.16);color:var(--amber);padding:0 2px;}
-.doc.after mark{background:rgba(31,107,48,.16);color:var(--accent);}
+.doc.after mark{background:rgba(87,201,138,.16);color:var(--accent);}
 .repcap{grid-column:1/-1;padding:16px 28px 18px;border-top:1px solid var(--rule);color:var(--ink);font-size:.98rem;}
 
 /* ---------- verification: a readout strip ---------- */
