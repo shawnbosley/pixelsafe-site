@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DICOM archive migration, checked study by study | Pixel Safe</title>
+<meta name="description" content="Moves DICOM studies from an old PACS or VNA to a new one. It lists them first, can update MRNs on the way in, and checks each study in the new archive.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pixel Safe">
+<meta property="og:title" content="DICOM archive migration, checked study by study | Pixel Safe">
+<meta property="og:description" content="Moves DICOM studies from an old PACS or VNA to a new one. It lists them first, can update MRNs on the way in, and checks each study in the new archive.">
+<meta property="og:url" content="https://pixelsafeimaging.com/migration.html">
+<meta property="og:image" content="https://pixelsafeimaging.com/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pixel Safe. Send studies off-site. Keep the key in-house.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="images/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="site">
+
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html">
+      <img src="images/logo-safe.png" alt="">
+      <span class="name">Pixel Safe</span>
+    </a>
+    <nav class="menu" aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="before-and-after.html">Before and after</a>
+      <a href="demo-video.html">Demo video</a>
+      <a href="migration.html" aria-current="page">Migration</a>
+      <a href="security-and-setup.html">Security and setup</a>
+    </nav>
+    <a class="mail" href="mailto:info@pixelsafeimaging.com">info@pixelsafeimaging.com</a>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <div class="pagehead">
+    <h1>Archive migration</h1>
+    <p class="sub lede">For imaging teams moving to a new PACS archive or VNA: how the studies come out, how they go in, and how each one is checked.</p>
+  </div>
+</section>
+
+<section id="what-it-does">
+  <div class="strip">What it does</div>
+  <div class="split">
+    <div><h2>Changing archives?<br>Every study is counted on the other side.</h2></div>
+    <div class="stack">
+      <p class="sub lede">Moving to a new archive means copying years of studies out of the old one, and knowing every one of them arrived. Pixel Safe takes each study out of the old archive, sends it into the new archive by DICOM, and calls a study done only after its images have been checked in the new archive. If the new archive uses different MRNs, they&rsquo;re updated on the way in.</p>
+      <p class="lede muted">The old archive is only read: nothing is written to it, and its own database isn&rsquo;t needed. Nothing is de-identified on this path. Pixel Safe runs on your own servers, inside your network. See <a href="security-and-setup.html">Security and setup</a>.</p>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="n">01 &nbsp;LIST</div>
+      <h3>The list comes first</h3>
+      <p>Pixel Safe lists the studies in the old archive, with the number of images in each where it is known. Nothing moves until the list is done and your team starts it.</p>
+    </div>
+    <div class="step">
+      <div class="n">02 &nbsp;SEND</div>
+      <h3>Newest first</h3>
+      <p>Studies go in by standard DICOM, the most recent first and back from there. Several servers can share the work. If one stops, the others carry on, and no unfinished study is counted as done.</p>
+    </div>
+    <div class="step">
+      <div class="n">03 &nbsp;CHECK</div>
+      <h3>Done means counted</h3>
+      <p>Each study is checked in the new archive against the list. What still isn&rsquo;t there after a few tries goes on an exceptions list, for a person to settle.</p>
+    </div>
+  </div>
+</section>
+
+<section id="out-of-the-old-archive">
+  <div class="strip">Out of the old archive</div>
+  <div class="split">
+    <div><h2>How the studies<br>come out.</h2></div>
+    <div class="stack">
+      <p class="sub lede">There are two ways: from its storage, or by DICOM. Which one fits depends on how the old archive keeps its studies, and whether its storage can be read.</p>
+    </div>
+  </div>
+  <div class="scope key">
+    <div class="row yes"><span class="mark">STORAGE</span><span class="txt">Where the old archive keeps standard DICOM files, they&rsquo;re read straight from its storage. A file that can&rsquo;t be read goes on the exceptions list.</span></div>
+    <div class="row yes"><span class="mark">DICOM</span><span class="txt">Where it uses its own format, or its storage can&rsquo;t be read, Pixel Safe asks the archive for its studies by study date, one day at a time, then pulls each one by DICOM query and retrieve. If the archive gives no image counts, the images are counted as they arrive. Pixel Safe&rsquo;s own copy of a pulled study is removed once the study is done or goes on the exceptions list.</span></div>
+    <div class="row yes"><span class="mark">YOUR LIST</span><span class="txt">Pulling by DICOM can also start from a list of studies you or your old vendor has, as a CSV file.</span></div>
+    <div class="row yes"><span class="mark">TO LOOK AT</span><span class="txt">A day whose answer looks incomplete is asked again in smaller parts. If it still can&rsquo;t be shown complete, it goes on a list for a person to look at.</span></div>
+  </div>
+</section>
+
+<section id="pace">
+  <div class="strip">While the old archive is in use</div>
+  <div class="split">
+    <div><h2>You set the pace.</h2></div>
+    <div class="stack">
+      <p class="sub lede">The old archive often has to keep working while its studies are copied. Your team decides how hard it is worked.</p>
+    </div>
+  </div>
+  <div class="scope key">
+    <div class="row yes"><span class="mark">HOURS</span><span class="txt">Run it all day, or only in the hours you set, such as overnight.</span></div>
+    <div class="row yes"><span class="mark">PAUSE</span><span class="txt">Pause it when you need to. It carries on from where it was.</span></div>
+    <div class="row yes"><span class="mark">QUESTIONS</span><span class="txt">When it asks by DICOM, it asks one question at a time, from all servers together, then waits at least the seconds you set.</span></div>
+    <div class="row yes"><span class="mark">PULLS</span><span class="txt">When it pulls by DICOM, it starts with one study at a time. You can raise that.</span></div>
+    <div class="row yes"><span class="mark">NEW STUDIES</span><span class="txt">When the list was made by asking the archive, you can ask again from a study date you pick. Studies dated from then on that aren&rsquo;t on the list yet are added.</span></div>
+  </div>
+</section>
+
+<section id="what-changes">
+  <div class="strip">What changes on the way in</div>
+  <div class="split">
+    <div><h2>Only the values<br>you ask for.</h2></div>
+    <div class="stack">
+      <p class="sub lede">The new values come from a table your team gives, with a row for each study: its study UID, or its old MRN and accession number, and then the new values. They&rsquo;re put in as each study is sent. The old archive&rsquo;s own copy isn&rsquo;t touched.</p>
+    </div>
+  </div>
+  <div class="scope key">
+    <div class="row yes"><span class="mark">TRANSLATES</span><span class="txt">MRN and accession number.</span></div>
+    <div class="row yes"><span class="mark">NORMALIZES</span><span class="txt">Patient name, to match the new archive&rsquo;s patient records.</span></div>
+    <div class="row yes"><span class="mark">NO MATCH</span><span class="txt">Where the table has no clear answer for a value, that value goes in as the old archive has it. The reason is kept with the study&rsquo;s record.</span></div>
+    <div class="row yes"><span class="mark">IMAGES</span><span class="txt">Sent in the format they came out in, unless you choose another format for the new archive.</span></div>
+  </div>
+</section>
+
+<section id="how-it-is-checked">
+  <div class="strip">How each study is checked</div>
+  <div class="split">
+    <div><h2>Checked in<br>the new archive.</h2></div>
+    <div class="stack">
+      <p class="sub lede">A study that was sent can still be short of an image. So once it is in, Pixel Safe looks for it in the new archive, one of two ways.</p>
+    </div>
+  </div>
+  <div class="scope key">
+    <div class="row yes"><span class="mark">DATABASE</span><span class="txt">Where the new archive&rsquo;s database and storage can be read, every image has to be in the database, and its file has to be where the database says it is.</span></div>
+    <div class="row yes"><span class="mark">DICOM</span><span class="txt">Where they can&rsquo;t, Pixel Safe asks the new archive for the study&rsquo;s images by DICOM and compares them one by one. If the new archive gives no full list, its image count is compared, and the study&rsquo;s record says so.</span></div>
+    <div class="row yes"><span class="mark">MISSING</span><span class="txt">When the check shows which images are missing, those are sent again. After the number of tries you set, the study goes on the exceptions list.</span></div>
+    <div class="row yes"><span class="mark">EXCEPTIONS</span><span class="txt">Each one is listed with its reason, and a person settles it: the study is moved again where that can help, or the entry is accepted as it stands with a written reason. Who did it and when is recorded. The list can be saved as a CSV file.</span></div>
+  </div>
+</section>
+
+<section id="talk" style="border-bottom:0;">
+  <div class="strip">Talk to us</div>
+  <div class="split">
+    <div><h2>Leaving an old archive?</h2></div>
+    <div class="stack">
+      <p class="sub lede">Tell us which archive you&rsquo;re leaving and which one you&rsquo;re moving to. We&rsquo;ll work out which way fits.</p>
+      <div class="contact">
+        <a class="btn" href="mailto:info@pixelsafeimaging.com?subject=Archive%20migration">Email Pixel Safe</a>
+        <a class="btn ghost" href="mailto:info@pixelsafeimaging.com?subject=Technical%20questions">Ask a technical question</a>
+      </div>
+      <p class="orcopy">Or write to <a href="mailto:info@pixelsafeimaging.com">info@pixelsafeimaging.com</a> directly.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="line">
+    <span>&copy; 2026 Pixel Safe LLC. All rights reserved.</span>
+    <span>pixelsafeimaging.com</span>
+    <span>info@pixelsafeimaging.com</span>
+    <span><a href="https://www.linkedin.com/company/pixel-safe-llc">LinkedIn</a></span>
+  </div>
+</footer>
+
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9dbc82737cc8495ea0602a350dd94ef2"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
