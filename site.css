@@ -136,7 +136,8 @@ a.step:hover h3{color:var(--accent);}
 .credit a{color:var(--dim);}
 .credit a:hover{color:var(--soft);}
 
-/* ---------- demo video: the file is played in the page, its own download button hidden ---------- */
+/* ---------- demo video: each file is played in the page, its own download button hidden ---------- */
+.split + .demo{border-top:1px solid var(--rule);}
 .demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;}
 
 /* ---------- verification: the Dashboard from the demo video ---------- */
