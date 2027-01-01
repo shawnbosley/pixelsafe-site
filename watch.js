@@ -12,3 +12,11 @@ document.querySelectorAll('.watch').forEach(function (box) {
     else video.pause();
   });
 });
+
+// One video at a time: when one starts, the others on the page stop where they are.
+// "play" does not bubble, so it is caught on its way down (the last argument, true).
+document.addEventListener('play', function (e) {
+  document.querySelectorAll('video').forEach(function (video) {
+    if (video !== e.target) video.pause();
+  });
+}, true);
